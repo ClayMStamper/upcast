@@ -1,0 +1,251 @@
+<!DOCTYPE html><html><head><title>reverse list | Structy</title>
+<style>@keyframes grow{from{transform:scale(0)}to{transform:scale(1)}} .pre{display:none} .pre.open{display:block}</style></head>
+<body style="background:#111;color:#ddd;font-family:sans-serif">
+<p>editor here</p><button id="a">solve (added, grows in, buttons late)</button><button id="b">solve (pre-rendered, shown by class)</button>
+<button id="c">other fixed panel</button><p id="log"></p>
+<div id="pre" class="pre" style="position:fixed;left:100px;top:80px;width:420px;height:360px;background:#2a2a2a">
+  <div style="height:180px;background:rgb(26,188,156)"><h1>reverse list</h1></div>
+  <button class="x">✕</button><div class="btns"></div></div>
+<script>
+const seenFrames=[];
+function watch(el){ // records, each frame for 30 frames, whether the popup is painted visible
+  let n=0;(function f(){seenFrames.push(getComputedStyle(el).opacity);if(++n<30)requestAnimationFrame(f)})();}
+function log(t){document.getElementById('log').textContent+=t+' | '}
+function addButtons(pop,back){
+  setTimeout(()=>{const d=document.createElement('div');d.innerHTML='<span>course contents</span><button class="next"><span>next task</span></button>';
+    pop.querySelector('.btns').append(d);
+    pop.querySelector('.next').onclick=()=>{back&&back.remove();pop.id==='pre'?pop.classList.remove('open'):pop.remove();log('went to next task')};},1500);
+}
+document.getElementById('a').onclick=()=>{
+  const back=document.createElement('div');back.id='back';back.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6)';
+  const pop=document.createElement('div');pop.id='pop';
+  pop.style.cssText='position:fixed;left:100px;top:80px;width:420px;height:360px;background:#2a2a2a;animation:grow .4s';
+  pop.innerHTML='<div style="height:180px;background:rgb(26,188,156)"><h1>reverse list</h1></div><button class="x">✕</button><div class="btns"></div>';
+  pop.querySelector('.x').onclick=()=>{back.remove();pop.remove();log('structy closed')};
+  document.body.append(back,pop);watch(pop);addButtons(pop,back);
+};
+document.getElementById('b').onclick=()=>{const p=document.getElementById('pre');p.querySelector('.btns').innerHTML='';p.style.removeProperty('opacity');p.style.removeProperty('pointer-events');
+  p.querySelector('.x').onclick=()=>{p.classList.remove('open');log('structy closed')};p.classList.add('open');watch(p);addButtons(p,null);};
+document.getElementById('c').onclick=()=>{const p=document.createElement('div');p.id='other';p.style.cssText='position:fixed;right:10px;bottom:10px;width:300px;height:300px;background:#333';
+  p.innerHTML='<p>settings panel</p>';document.body.append(p);};
+</script>
+<script>
+window.__mo=[];const RealMO=MutationObserver;
+window.MutationObserver=function(cb){let n=0;return new RealMO((recs,o)=>{n++;
+  if(n>300&&n<306)window.__mo.push(recs.map(r=>r.type+':'+(r.target.id||r.target.nodeName)+':'+(r.attributeName||'')+':'+[...r.addedNodes].map(a=>a.id||a.nodeName).join('/')).join(' ; '));
+  if(n>305){o.disconnect();return;}cb(recs,o);});};
+</script>
+<script>
+// ==UserScript==
+// @name         Structy: simple solved modal
+// @namespace    http://tampermonkey.net/
+// @version      2026-12-19.2
+// @description  Replaces Structy's "problem solved" popup with a small, quiet modal.
+// @author       You
+// @match        https://www.structy.net/*
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=structy.net
+// @run-at       document-start
+// @grant        none
+// ==/UserScript==
+
+(function () {
+    'use strict';
+
+    // Structy's solved popup is a floating layer with a wide teal banner, and later a "next task"
+    // button (it can appear only after the medal animation). The script reacts to whichever shows
+    // first, inside the page-change callback, which runs before the browser draws: so the old popup
+    // is never on screen. Class names aren't used, since they change when Structy updates.
+    const seen = new WeakSet();
+    let ours = null;     // our card
+    let theirs = null;   // Structy's popup, hidden while ours shows
+    let shownAt = 0;
+
+    const NEXT = "translate(normalize-space(.),'NEXTASK','nextask')='next task'";
+    function nextTaskIn(root) {
+        const r = document.evaluate('.//text()[' + NEXT + ']', root, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
+        const t = r.singleNodeValue;
+        return t && t.parentElement ? (t.parentElement.closest('button, a, [role="button"]') || t.parentElement) : null;
+    }
+
+    // Structy's teal, a little loose: rgb(26,188,156), rgb(22,160,133) and similar.
+    function teal(color) {
+        const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?/.exec(color || '');
+        if (!m) return false;
+        const [r, g, b, a] = [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
+        return a > 0.5 && r < 90 && g > 130 && b > 100 && g - r > 80 && Math.abs(g - b) < 70;
+    }
+
+    // The outermost floating (fixed) layer an element sits in, or null.
+    function floatingRoot(el) {
+        let root = null;
+        for (let e = el; e && e !== document.body && e !== document.documentElement; e = e.parentElement) {
+            if (getComputedStyle(e).position === 'fixed') root = e;
+        }
+        return root;
+    }
+
+    // Is this floating layer the solved popup?
+    function isSolvedPopup(root) {
+        if (closed(root) || getComputedStyle(root).visibility === 'hidden') return false;   // still on the page, but not showing
+        if (nextTaskIn(root)) return true;
+        // Layout sizes, not on-screen ones: a popup that grows in from nothing is already full size here.
+        if (root.offsetWidth < 250 || root.offsetHeight < 200) return false;
+        const all = root.querySelectorAll('*');
+        if (all.length > 400) return false;   // a big panel, not a small popup
+        for (const el of [root, ...all]) {
+            if (!teal(getComputedStyle(el).backgroundColor)) continue;
+            if (el.offsetWidth >= 250 && el.offsetHeight >= 80) return true;
+        }
+        return false;
+    }
+
+    // A dimmed backdrop can be a separate full-screen layer next to the popup.
+    function backdrops(root) {
+        const out = [];
+        for (const el of (root.parentElement || document.body).children) {
+            if (el === root || el === ours) continue;
+            const s = getComputedStyle(el), r = el.getBoundingClientRect();
+            if (s.position === 'fixed' && r.width >= innerWidth * 0.9 && r.height >= innerHeight * 0.9) out.push(el);
+        }
+        return out;
+    }
+
+    // What we hid, with its own styles to put back. Structy may reuse the same popup for the next
+    // problem, so once a hidden layer closes, its styles go back and it counts as new again.
+    let hidden = [];
+    function hide(el) {
+        hidden.push({ el, o: el.style.getPropertyValue('opacity'), op: el.style.getPropertyPriority('opacity'),
+                      p: el.style.getPropertyValue('pointer-events'), pp: el.style.getPropertyPriority('pointer-events') });
+        el.style.setProperty('opacity', '0', 'important');
+        el.style.setProperty('pointer-events', 'none', 'important');
+    }
+    function restore(h) {
+        h.el.style.setProperty('opacity', h.o, h.op);
+        h.el.style.setProperty('pointer-events', h.p, h.pp);
+        seen.delete(h.el);
+    }
+    const closed = el => !el.isConnected || (el.offsetWidth === 0 && el.offsetHeight === 0);
+    function releaseClosed() {
+        if (!hidden.length) return;
+        hidden = hidden.filter(h => { if (h.el !== theirs && closed(h.el)) { restore(h); return false; } return true; });
+    }
+    function unhideAll() {   // only if it turns out not to be the solved popup: shown again, ignored while it's up
+        for (const h of hidden) { h.el.style.setProperty('opacity', h.o, h.op); h.el.style.setProperty('pointer-events', h.p, h.pp); }
+        const keep = theirs;
+        hidden = [];
+        if (keep) watchUntilClosed(keep);
+    }
+    function watchUntilClosed(el) {
+        const t = setInterval(() => { if (closed(el)) { seen.delete(el); clearInterval(t); } }, 1000);
+    }
+
+    function problemName() {
+        const t = document.title.replace(/\s*[|\-–·]\s*Structy.*$/i, '').trim();
+        if (t && !/^structy$/i.test(t)) return t;
+        const slug = location.pathname.split('/').filter(Boolean).pop() || '';
+        return slug.replace(/-/g, ' ') || 'Problem';
+    }
+
+    function closeOurs() {
+        if (ours) { ours.remove(); ours = null; }
+        theirs = null;
+        document.removeEventListener('keydown', onKey, true);
+    }
+
+    // Close: also closes Structy's hidden popup with its own X, so nothing invisible stays up.
+    function closeBoth() {
+        const root = theirs;
+        closeOurs();
+        if (!root || !root.isConnected) return;
+        const x = [...root.querySelectorAll('button, [role="button"], [aria-label], svg')].find(el =>
+            /close|dismiss/i.test(el.getAttribute('aria-label') || '') || /^[×✕✖xX]$/.test((el.textContent || '').trim()));
+        if (x) (x.closest('button, [role="button"]') || x).dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    }
+
+    // Next task: Structy's own button, waiting for it if its animation hasn't shown it yet.
+    function goNext() {
+        const root = theirs;
+        closeOurs();
+        if (!root) return;
+        const started = Date.now();
+        (function tryClick() {
+            const b = root.isConnected && nextTaskIn(root);
+            if (b) b.click();
+            else if (Date.now() - started < 5000) setTimeout(tryClick, 100);
+        })();
+    }
+
+    function onKey(e) {
+        if (!ours) return;
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeBoth(); }
+        if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); goNext(); }
+    }
+
+    function showOurs() {
+        ours = document.createElement('div');
+        ours.innerHTML = `
+          <div style="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);font-family:system-ui,'Segoe UI',sans-serif">
+            <div style="background:#1b1b1b;border:1px solid #2e2e2e;border-radius:12px;padding:22px 24px;min-width:300px;color:#e9e9e9;box-shadow:0 12px 32px rgba(0,0,0,.4)">
+              <div style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600">
+                <span style="color:#1abc9c;font-size:18px">&#10003;</span><span>Solved</span>
+              </div>
+              <div data-name style="margin-top:6px;color:#9a9a9a;font-size:14px"></div>
+              <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:20px">
+                <button data-close style="background:transparent;color:#bdbdbd;border:1px solid #3a3a3a;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer">Close</button>
+                <button data-next style="background:#1abc9c;color:#06221c;border:0;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:600;cursor:pointer">Next task</button>
+              </div>
+            </div>
+          </div>`;
+        ours.querySelector('[data-name]').textContent = problemName();
+        ours.querySelector('[data-close]').onclick = closeBoth;
+        ours.querySelector('[data-next]').onclick = goNext;
+        ours.firstElementChild.addEventListener('mousedown', e => { if (e.target === e.currentTarget) closeBoth(); });
+        document.body.appendChild(ours);
+        document.addEventListener('keydown', onKey, true);
+    }
+
+    function take(root) {
+        seen.add(root);
+        if (ours) closeOurs();
+        theirs = root;
+        shownAt = Date.now();
+        hide(root);
+        backdrops(root).forEach(hide);
+        showOurs();
+    }
+
+    // Looks at what just changed. Code editors change constantly, so their insides are skipped.
+    const EDITOR = '.monaco-editor, .cm-editor, .CodeMirror, .ace_editor, .xterm';
+    function onChanges(records) {
+        if (!document.body) return;
+        releaseClosed();
+        const checked = new Set();
+        for (const rec of records) {
+            const nodes = rec.type === 'childList' ? rec.addedNodes : [rec.target];
+            for (const n of nodes) {
+                const el = n.nodeType === 1 ? n : n.parentElement;
+                if (!el || checked.has(el) || (ours && ours.contains(el)) || el.closest(EDITOR)) continue;
+                checked.add(el);
+                const root = floatingRoot(el);
+                if (!root || seen.has(root) || (root !== el && checked.has(root))) continue;
+                checked.add(root);
+                if (isSolvedPopup(root)) { take(root); return; }
+            }
+        }
+        if (ours && theirs && closed(theirs)) { closeOurs(); releaseClosed(); }   // Structy's popup went away: ours goes too
+    }
+
+    // Safety: if what we hid never grows a "next task" button, it wasn't the solved popup.
+    setInterval(() => {
+        if (ours && theirs && Date.now() - shownAt > 6000 && !nextTaskIn(theirs)) { unhideAll(); closeOurs(); }
+        else if (ours && theirs && closed(theirs)) closeOurs();
+        releaseClosed();
+    }, 1000);
+
+    new MutationObserver(onChanges).observe(document.documentElement, {
+        childList: true, subtree: true, characterData: true,
+        attributes: true, attributeFilter: ['class', 'style', 'hidden', 'open', 'aria-hidden', 'data-state']
+    });
+})();
+
+</script></body></html>

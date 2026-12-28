@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><title>zipper lists | Structy</title></head>
+<body style="background:#111;color:#ddd;font-family:sans-serif">
+<p>editor here</p><button id="solve">pretend solve</button><p id="log"></p>
+<script>
+document.getElementById('solve').onclick=()=>{
+  const back=document.createElement('div');back.id='back';
+  back.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.6)';
+  const pop=document.createElement('div');pop.id='pop';
+  pop.style.cssText='position:fixed;left:100px;top:80px;width:420px;height:360px;background:#16a085';
+  pop.innerHTML='<button class="x" style="float:right">✕</button><h1>reverse list</h1><div><span>course contents</span><button class="next"><span>next task</span></button></div>';
+  pop.querySelector('.x').onclick=()=>{back.remove();pop.remove();log('structy closed')};
+  pop.querySelector('.next').onclick=()=>{back.remove();pop.remove();log('went to next task')};
+  setTimeout(()=>{document.body.append(back,pop)},50);
+};
+function log(t){document.getElementById('log').textContent+=t+' | '}
+</script>
+<script src="../../../outputs/structy-simple-solved.user.js"></script>
+</body></html>

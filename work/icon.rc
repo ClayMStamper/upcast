@@ -1,0 +1,28 @@
+#include <winver.h>
+1 ICON "work\\brand\\upcast.ico"
+2 ICON "work\\brand\\tomato.ico"   // the focus timer's tray icon and notification
+3 RCDATA "work\\sounds\\ten-sec-timer.wav"   // the focus timer's last ten seconds
+// The name Windows shows for Upcast (its notifications, Task Manager, sound settings).
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION 8,0,0,0
+PRODUCTVERSION 8,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Upcast"
+            VALUE "ProductName", "Upcast"
+            VALUE "FileVersion", "8.0"
+            VALUE "ProductVersion", "8.0"
+            VALUE "InternalName", "Upcast"
+            VALUE "OriginalFilename", "Upcast.exe"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

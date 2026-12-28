@@ -1,0 +1,243 @@
+Upcast  /  Four scenes
+
+Keep one Window capture source in TikTok LIVE Studio for Upcast. Fit it to your vertical canvas. Hide any whole-screen source underneath it so another window cannot appear if this app closes. If two pointers appear, turn off cursor capture in Studio.
+
+Right-click the portrait window or press S to bring up the separate controls. Leave Auto on and switch between loaded Chrome tabs. The app draws the selected page into a single 9:16 window. Keep the viewer and all source windows open and unminimized. You can work in Chrome or VS Code while the viewer sits behind them.
+
+Scene buttons lock the scene. Press A or click Auto to resume following Chrome. The buttons select a capture layout. They do not navigate your browser or start a server. If the pages are in different tabs in one Chrome window, switch with Chrome's tabs in Auto. For one-click manual switching, keep each page selected in its own Chrome window. The viewer needs a visible, unminimized window for the chosen scene.
+
+1   LeetCode
+Use a dark-theme problem with Description and Code side by side. The viewer finds each panel automatically. Scroll in LeetCode to reveal more. A narrow layout or a different theme may show a waiting screen.
+
+2   Game
+Shows your game across the frame with the crosshair in the middle, and a blurred copy of the game filling the space above and below. Pick the game with the button under the scenes, or press Ctrl+Alt+G while you're in the game. With Auto on, the stream switches to the game when it's the active window and back to Chrome when you click into a streamed tab. Zoom: 100% shows the whole game; higher crops the sides so the game is bigger (about 316% fills the whole portrait frame). Each game has a preset (VALORANT 155%, CS2 150%, other shooters 140-145%, Fortnite 135%, Minecraft/Roblox 125%, League/Dota 110%, anything else 130%); - and + change it and it's remembered per game. The Blurred fill button turns the blurred background off (plain dark). Use borderless or windowed fullscreen: exclusive fullscreen can't be captured. (Excalidraw now shows through the Chrome scene.)
+
+3   Algro
+Start your normal local site and open a problem; Upcast finds its panels by itself, in any color theme and any arrangement from Algro's Layout menu. The problem is on top and the code with its tests below; the large slider sets how they share the stream. With Code + whiteboard you see the problem and the code; with Whiteboard first, the whiteboard and the code. Maximize a panel and it gets the whole stream. While one of Algro's own dialogs is open, the last layout stays. Algro's other pages (home, leaderboard, profile, flashcards and so on) are never shown. To add Algro to the Layout page, pick it in Settings > Layouts.
+
+4   CSES + VS Code
+Keep a task such as Restaurant Customers open in Chrome at the tested zoom. Scroll the task normally. In a dedicated VS Code window open just the file to show. Hide sidebars, terminals, and chat. Select the CSES scene and click Select VS Code or press V in the viewer. Pick the file. VS Code must stay unminimized. Press A for automatic transitions.
+The selector pins a window and its title for this session. If you save a new file, switch files, change the project title or restart the viewer, select the new title again. A different title puts the lower pane on standby. VS Code zoom enlarges the editor in the stream without changing your desktop editor. Use the minus and plus buttons next to Follow line (Layout page, VS Code), or Ctrl+scroll in the viewer. It starts at 225%. The app saves this setting independently of the problem split. Editor width sets the starting crop before zoom. Auto locks the framing when you select the editor. Hover popups can appear in the stream without changing zoom. If you change the font size or interface scale in VS Code, close any popup and press V in the viewer to select the file again and recalibrate. To see the full width, set Editor width and VS Code zoom to 100%. Adjust Crop if your sidebar is visible.
+
+6   Readest + VS Code
+Read a paper on top while you implement it underneath. Open the paper in Readest (it opens in its own window; the library window is never shown) and select the scene, or press 6 in the viewer. The VS Code half works exactly like CSES: click Select VS Code or press V. With several papers open, the stream shows the one you last clicked into. Paper view: Fit shows the whole Readest window (steady, nothing moves), Width fills the frame's width from the top (with Pan on, a zoomed page slides sideways near the edges), Follow fills the width and moves up and down with your mouse. Top section zoom enlarges the paper. Tip: fit the page to the Readest window, and in Readest's settings (Pagination) turn off Click to Paginate, if stray clicks flip pages.
+
+0   Structy
+Open a Structy problem in Chrome (the tab title ends in "| Structy") with the problem panel on the left and the editor on the right, like Structy's normal layout. The problem goes on top and the editor (with the terminal under it) at the bottom; the tab bar isn't shown. Only the problem tab is ever streamed: while you have approach, walkthrough, solution or submissions open, viewers keep seeing the problem as it last looked, and your editor stays live. A layout Upcast doesn't recognize shows "Structy · Opening a problem" instead. Press 0 in the viewer to lock it. It's off until you turn it on in Settings > Layouts.
+
+Desktop
+Shows your whole screen across the frame, with a blurred copy filling the space above and below (the Blurred fill button turns it off). Click Desktop on the Layout page; it stays on until you pick another scene (with Auto on, clicking into a streamed Chrome tab switches back). Zoom: 100% shows the whole screen; - and + (or Shift+scroll anywhere but the panel) zoom in, up to about 320%, which fills the whole frame. Zoomed in, the view follows your mouse: it stays still while the mouse is in the middle and slides once the mouse nears its edge. With more than one monitor, a button picks which screen. The Upcast viewer and panel are covered with dark boxes on stream so the stream doesn't show itself. Everything else on that screen is visible, notifications included: pause (Space) before opening anything private.
+
+Camera
+Puts your webcam at the top or bottom of every layout, with the scene in the rest of the frame. Turn it on beside Auto on the Layout page, or press Ctrl+Alt+C in any app; everything else is on the Camera page. Place moves it to the top or bottom, and Size sets how much of the frame it takes. Full screen (Ctrl+Alt+V) grows it over the whole frame, for talking to chat. Blur (Ctrl+Alt+B) hides what it shows. Quality: Sharp has the most detail (1080p at 30 frames a second); Smooth has the smoothest motion (60, usually at 720p). Mirror swaps left and right. Low light makes a dim room brighter, but motion can get choppier. More options has contrast, color, moving the picture once it's zoomed in, and upside down. Picture settings only change your stream, not other apps. The camera is fully off during Be right back. Only one app can use most webcams at a time, so don't add the webcam in OBS or TikTok LIVE Studio as well.
+
+Only use some of these? Settings > Layouts picks which scene buttons the Layout page shows; the rest close up. A hidden scene never goes on stream, and its number key does nothing until you turn it back on.
+
+Frame rate: Stream page > Output > Frame rate draws the stream at 30 or 60 frames a second. Set it to match TikTok LIVE Studio's stream quality setting: at 30 Studio can't use more, and 60 in Studio with 30 here just repeats every frame. 60 makes gameplay, viewer characters and the song request card smoother, and needs more upload for the same sharpness.
+
+Follow line pans vertically when the highlighted editor row approaches the edge. It relies on a solid row highlight, so some themes, selections and split editors can interfere. Page Up and Page Down take over manually. Press L to resume. Enlarging code can crop long lines. Use Left and Right in the viewer to pan horizontally, or reduce zoom.
+
+Transitions
+Transition (Stream page, Look) picks Fade, Glide or Cut. The default is a soft half-second fade: the old scene fades out as the new one fades in. Glide adds a slight drift to the fade. Cut switches immediately once the new capture is ready. Switching to an unrecognized tab fades to Standby. While a locked scene's page isn't up, viewers see a short status card written for them, such as "LeetCode · Opening a problem" or "Readest · Opening a paper". The problem share is saved separately for LeetCode, Algro, CSES and Structy.
+
+Shortcuts while the viewer has focus
+1 through 4, 6, 0  Lock a scene in the order above (5 turns the Chrome scene on or off)
+A              Auto mode
+S              Show or hide controls
+V              Choose the VS Code window for CSES or Readest
+[ and ]        Zoom VS Code out or in by 25 percentage points
+Ctrl +/-       Change the stream editor zoom, leaving the window size alone
+Ctrl + wheel   Adjust VS Code zoom over the viewer in 10-point steps
+Ctrl + 0       Set VS Code zoom to 100% and reset pan
+Left / Right   Pan across a long line in CSES
+Home           Return to the left edge and reset vertical pan
+L              Toggle Follow line in CSES
+Up / Down      Move the divider in one-percent steps from 20% to 80%
+F              Toggle code only in a split scene
+R              Reset split to 45/55 and reset vertical crop
+Page Up/Down   Pan through code when it extends past the crop
+M              Cycle pointer ring, arrow and hidden
+Space          Pause or resume
++ / -          Resize the viewer
+P              Phone-safe margins on/off (on by default; keeps the sides inside what phones show)
+Ctrl+Alt+C     Camera on or off, from any app
+Ctrl+Alt+V     Full camera
+Ctrl+Alt+B     Blur the camera
+Ctrl+Alt+P     Be right back from any app (same as the BRB button)
+Esc            Close the viewer (asks first; the viewer also refuses to minimize)
+
+Safety and troubleshooting
+The app uses window titles and crops. It does not inspect browser URLs, authenticate a page, or isolate individual tabs inside the VS Code window. Matching titles, menus, dialogs, suggestions, sidebars and overlays can be visible. Use dedicated windows. Pause before switching to sensitive content. Test your scene in Studio before going live. Keep Chrome's toolbar framing and zoom stable and use the bookmarks bar as in the initial setup.
+
+The viewer saves layout preferences in %LOCALAPPDATA%\Upcast\layout.ini. It does not record or upload frames. The local Algro project and data are not included with the app.
+
+Optional build in a Visual Studio 2022 x64 Developer Command Prompt with the Windows SDK
+rc /fo icon.res icon.rc
+cl /std:c++17 /utf-8 /EHsc /MT /O2 LeetCodePortrait.cpp icon.res gdi32.lib /link /SUBSYSTEM:WINDOWS
+
+Hide viewer (H, or Ctrl+Alt+H from any app)
+  Moves the viewer just off the edge of your screen. It keeps streaming at full
+  quality; the controls panel shows a live preview. Show viewer brings it back.
+  Clicking Upcast on the taskbar opens the panel. The choice is remembered.
+
+Section zoom (Layout page, Zoom)
+  Top and Bottom enlarge each section inside the app (100-300%), separately for each scene.
+  A zoomed section follows your mouse sideways so long lines stay readable.
+  Use it when Chrome is already zoomed in. Reset this layout sets both back to 100%.
+
+Shift+scroll zoom (button: Shift+scroll On/Off)
+  Hold Shift and scroll over the streamed Chrome or VS Code window to zoom what is under the mouse:
+  problem pane = Top, code pane = Bottom, VS Code = VS Code zoom, Chrome = whole view. Not used in games.
+  While it is on, Shift+scroll over those windows zooms the stream instead of scrolling sideways.
+
+5  Chrome scene: show other Chrome tabs on stream (email, passwords, settings, LIVE Center stay hidden).
+
+Control panel pages (tabs at the top; Tab and Shift+Tab step through them):
+  Layout    the scene, its own settings (VS Code, Game, Chrome tab), the problem/code split, zoom
+  Stream    your TikTok username, Be right back and Hide viewer, output size, frame rate, sharpening,
+            and Look: transition, mouse pointer and divider
+  Viewers   chatters as characters, and test viewers (drop, gift, likes, follow, test chat)
+  Voice     chat read aloud: what's read, which voices, the queue, your ElevenLabs account
+  Music     the Spotify now-playing card and song requests
+  Timer     the focus timer (the tab shows the time left while it runs)
+  The gear opens Settings: which scenes show, panel size, startup, files and shortcuts.
+  The chip next to "Upcast" shows LIVE, BRB or HIDDEN from any page.
+
+Focus timer (Timer page, or Ctrl+Alt+F from any app to start, pause or resume)
+  Pomodoro sprints of 30, 45 or 60 minutes with 10, 15 or 20 minute breaks. Start sprint begins;
+  Take a break / End break jump ahead; Reset stops it. With Keep going on, the next sprint starts
+  by itself after each break; off, it waits for Start. Changing a length mid-sprint keeps the time
+  already done. −5 min and +5 min beside the clock shorten or stretch what's running.
+  Under the buttons: today's sprints and focused time (the day turns at 4 AM).
+  The timer keeps running through a restart of Upcast, and while the viewer is minimized. If an
+  end passed while Upcast was closed or the PC was asleep, it waits, ready for the next sprint.
+  The tomato in the taskbar tray shows the time left; right-click it for Start/Pause, Take a
+  break, 5 minutes more and Reset without opening the panel.
+  On stream: a card with the time left, the state (Focus, Break, Paused) and the sprint number.
+  Position: nine spots close to the edges (top, middle or bottom; left, center or right), or drag
+  the card in the viewer (or its preview) anywhere. A bottom spot steps above the song card.
+  Colors: Dark, Red, Teal or Blue. Size scales the card; Opacity sets its background (20-100%).
+  Countdown: a ten-second timer sound starts with 10 seconds left, so its last beat lands right
+  as the time runs out (pausing stops it; resuming picks it up again). Then a Windows
+  notification with a tomato. Each can be turned off; "Try the countdown and notification" plays
+  them. Clicking the notification (or the timer's tray tomato) opens the Timer page.
+  Windows holds notifications back while a fullscreen app or game is in front, unless you turn
+  that off in Windows Settings > System > Notifications.
+
+Spotify now playing (Music page: Show at bottom Off / Left / Right)
+  Shows the song, artist, cover and progress from the Spotify desktop app. No login needed;
+  it reads what Windows shows in its media controls. Hidden when Spotify isn't playing anything.
+
+Viewers (Viewers page)
+  When someone types in your LIVE chat, a little pixel character with their name drops into the
+  stream. Their messages show in speech bubbles. Characters walk around, stand on the Spotify card
+  and the Standby card, and fall when they walk off an edge. You can drag them around with the mouse
+  in the viewer or in the panel's preview, and throw them.
+  - Type your TikTok username in the @ field on the Stream page (press Enter). It connects when
+    you go LIVE.
+  - Changing it to another streamer clears the last one's characters, their hearts and coins,
+    and any of their chat still waiting to be read aloud.
+  - Everyone gets a look from their username: casual, knight, barbarian, ranger, wizard, pirate,
+    royal, orc, beast-folk, lizard or undead, with matching helmets, armor, weapons and shields.
+  - Chat commands move your character: !jump  !dance  !wave  !sit  !flip  !cheer  !fight @name
+    (!fight alone picks someone on screen; one of them gets knocked out).
+  - Gifts: the sender gets a gold glow and a gold name, a crown from 5 coins (blue gem from 100),
+    and coins pop out. Bigger gifts rain coins; 100+ adds confetti and everyone cheers; 1000+
+    makes everyone jump. Gifting also drops them in.
+  - Likes float hearts up from the viewer. A new follow drops them in with a confetti pop.
+  - Try it: Drop a viewer, Send a gift, Likes, Follow, !moves and Test chat. Test viewers show on
+    stream. Keys in the viewer or panel: D drop, G gift, K likes, N follow, C next move.
+  - Character size and Name and chat text change their size separately.
+  - Max characters (slider, 6 to 30, normally 14): how many are on screen at once. It works right
+    away, even live: lower it and the extras fade out, quietest first. When it's full, the quietest
+    one leaves to make room for a new chatter (gifters stay longest).
+  - TikTok doesn't say when someone leaves, so characters fade after 15 quiet minutes (30 for
+    gifters). Chatting, liking or gifting resets the timer.
+
+Text to speech (Voice page)
+  Reads chat aloud, each viewer in their own voice that matches their character: deep orcs,
+  squeaky beast-folk, robotic undead, echoing wizards. The speaking character bobs and shows
+  the line in a bubble while it plays. Off by default.
+  - On/Off on the Voice page, or Ctrl+Alt+T from anywhere (in game too). Ctrl+Alt+S skips the
+    current line. Test voice plays a sample line.
+  - Viewers start a message with a dot: ".hi chat" is read aloud. ".whisper", ".yell" and ".sing"
+    change how it is said (!tts, !whisper, !yell, !sing work too). Emotions go in brackets after the
+    dot: .[scared] .[nervous] .[excited] .[happy] .[sad] .[crying] .[angry] .[laughing] .[sarcastic]
+    .[evil] .[shy] .[sleepy] .[confused] .[surprised] .[dramatic] .[robot], e.g. ".[scared] is that a ghost".
+    ElevenLabs acts them out; the free voices only shift speed and pitch. With ElevenLabs, any short
+    tag works, anywhere in the message: ".[amused] nice try [chuckles] almost". Tags are letters only, up
+    to 24 characters, 3 per message; the chat bubble hides them. Gifts of 5+ coins are announced in
+    the gifter's voice. "All chat" reads every chat message instead (busier).
+  - Only .messages / All chat chooses what is read: messages starting with a dot, or every chat
+    message. Gifts of 5+ coins are always read.
+  - Test chat (Viewers page, Try it): type anything a viewer could (".[scared] hi", "!jump", plain chat) and
+    press Enter. It goes through the same path as real TikTok chat, from a test viewer. New picks a
+    different test viewer (new look and voice). Up arrow brings back your last message.
+  - Refresh voices loads voices you just added to My Voices on ElevenLabs (it also checks by itself
+    every 10 minutes). The Voice page shows how many voices it has.
+  - Why wasn't a line read? %LOCALAPPDATA%\Upcast\voice.log lists every line: queued, skipped (and
+    why), which voice made it, played or failed.
+  - Safety: links are never read, lines are cut at 150 characters, one line per person every 12
+    seconds, at most 6 waiting. Messages with blocked words are skipped. Edit the list in
+    %LOCALAPPDATA%\Upcast\voice-blocked.txt (a leading * also matches inside words).
+  - Free voices (Kokoro) run on your PC, offline, on 4 CPU threads at low priority. About 1 second
+    to make a line. The voice model (about 310 MB) is in %LOCALAPPDATA%\Upcast\tts-models.
+    It's loaded only while it's needed (about 500 MB of memory): when you pick Free or Mix,
+    or when ElevenLabs can't read a line. Picking ElevenLabs unloads it again. A note at the bottom
+    of the control panel says when free voices are loading, ready or unloaded.
+  - ElevenLabs (optional, paid): copy your API key, click "Paste API key from clipboard", then
+    under Voices choose ElevenLabs (everything) or Mix (ElevenLabs for gifts, free voices for chat). Uses the v3 Conversational
+    model with audio tags (laughs on "lol", shouting on ALL CAPS, whispers on !whisper). The key
+    is stored encrypted for your Windows account and only sent to ElevenLabs. Your monthly usage
+    shows on the Voice page; near the limit, or on any ElevenLabs problem, it switches to the free
+    voices, so you never go over your credits. Voices you add to "My Voices" on ElevenLabs are
+    picked automatically for matching characters (orc, wizard, pirate...), ahead of ElevenLabs'
+    own voices, and about 1 viewer in 4 gets any of your voices whatever their character, so a
+    witch or villain voice turns up for everyone now and then. Each viewer keeps their voice.
+    Voice Library voices marked $ cost extra: double credits plus a charge per 1,000 credits on
+    your bill. They can still be picked when they fit a character, but never as the 1-in-4 pick
+    (neither are voices made for another language). Remove them from My Voices to avoid them.
+
+Be right back (Live controls on the Stream page, or Ctrl+Alt+P)
+  Covers the stream with a blurred copy of the last frame, a "Be right back" card with an away
+  timer, and the chat commands. Viewers stand on the card and two floating platforms and keep
+  playing while you're away. Press the button again (Back live) to return.
+  On-screen text (Output, Stream page) makes this screen's text and the status cards bigger or
+  smaller, 60-200%. Viewer names and the Spotify card have their own sizes.
+  - Needs Node.js. Chat comes through the unofficial tiktok-live-connector library, which reads your
+    public LIVE chat without a login. If TikTok changes things it can stop working until it's updated.
+  - Character art: Liberated Pixel Cup (LPC) artists, CC-BY-SA 3.0 / GPL 3.0. Credits are in
+    avatars\CREDITS.txt.
+
+
+Song requests (Music page)
+  Viewers type !request song name (or !sr song name, or a Spotify song link) in your TikTok chat.
+  Upcast finds the song and keeps a request line. The first request goes into your Spotify queue
+  right away, so it plays next however the current song ends (played out or skipped); the next
+  one goes in as soon as that one starts. When a request is taken, a card slides down at the
+  top of the stream for a few seconds: the viewer's character, the song, the artist and who
+  asked. That card is all viewers see of requests: ones that can't be taken (not found, one
+  at a time, line full) only show in your panel.
+  - Requests turns it all on or off. Clean only skips songs Spotify marks explicit.
+  - One request per viewer at a time, up to 10 in line, songs up to 10 minutes.
+  - The panel shows the line. x on a waiting request removes it. Spotify can't take a song back
+    out of its queue, so x on one already there (Next) skips it the moment it starts, and x on
+    the song playing now skips it. Clear list empties the line the same way.
+  - Chat only arrives while your TikTok username is filled in (Stream page).
+  Two ways to reach Spotify (pick one):
+  Premium (Spotify Premium account):
+    1. Go to developer.spotify.com/dashboard, sign in and click Create app. Any name works.
+       Redirect URI: http://127.0.0.1:43821/callback   (exactly this). API: Web API. Save.
+    2. Copy the app's Client ID.
+    3. In Upcast click Paste Client ID, then Connect Spotify and approve in your browser.
+       The sign-in is stored encrypted for your Windows account; you sign in again after
+       about 6 months (Spotify's rule).
+    4. Turn Requests on. Spotify must be playing on any device.
+  Spicetify (no developer app; for accounts without Premium):
+    1. Install Spicetify from spicetify.app (its Marketplace isn't needed).
+    2. Pick Spicetify, turn Requests on and click Install in Spicetify once. It adds the
+       Upcast extension and restarts the Spotify app.
+    3. Keep the Spotify desktop app open while you stream: it does the searching and queueing,
+       and talks only to Upcast on this PC.
+    Whether a free account can add songs to the queue is up to Spotify's app; if it refuses,
+    the panel shows Spotify's message.

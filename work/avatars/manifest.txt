@@ -1,0 +1,454 @@
+PAL body light #271920 #99423c #cc8665 #e4a47c #f9d5ba #faece7
+PAL body amber #281716 #9e3e37 #d28144 #ea9f54 #fdd082 #fbe7a4
+PAL body olive #271920 #442725 #7f4c31 #ae6b3f #d38b59 #e4a47c
+PAL body taupe #271920 #503734 #785946 #936849 #ba8454 #c7935f
+PAL body bronze #1a1213 #442725 #644133 #7f4c31 #ae6b3f #d38b59
+PAL body brown #120e10 #412b29 #5f4539 #76513a #9c663e #b8773f
+PAL body black #000000 #1a1213 #2e1f1c #442725 #603429 #7f4c31
+PAL body blue #16171b #46425d #586b90 #748da4 #a9c9ca #c8e8e8
+PAL body bright_green #02280e #06410e #255e1d #5b8f11 #75ae23 #99d248
+PAL body dark_green #011708 #02280e #06410e #255e1d #508a48 #509e59
+PAL body fur_black #040510 #0a0e1b #0d1621 #14212c #1b2c36 #154259
+PAL body fur_brown #000000 #1e120e #251b19 #473730 #624135 #975b5a
+PAL body fur_copper #0f0506 #300500 #6a1a00 #9c3b01 #cc6901 #faa301
+PAL body fur_gold #200808 #552b15 #ac5d1f #e09e2b #fccf56 #ffe67d
+PAL body fur_grey #0f0f11 #36363f #55585f #6a6e74 #909699 #b8bbbc
+PAL body fur_tan #222121 #3a200e #663a1a #975f43 #b88751 #db8e60
+PAL body fur_white #17171a #36363f #484e57 #8b9498 #b8bbbc #d8dcdc
+PAL body green #140c09 #09320b #19541d #228236 #39aa4e #53bf71
+PAL body lavender #16171b #393b44 #787c8f #a0a5bc #c9d0ee #fbece6
+PAL body pale_green #271920 #314829 #456238 #5f874d #86b278 #adcca6
+PAL body zombie #281820 #6b5c40 #928364 #a79778 #c5b38f #dbcbab
+PAL body zombie_green #101925 #074337 #4a7a69 #839f6e #d4d887 #f2f0c4
+PAL hair orange #260d14 #6a1108 #a42600 #bf4000 #e55600 #ff8a00
+PAL hair ash #2d061b #642442 #935065 #c18f8a #eddf95 #fff1c1
+PAL hair platinum #1c0e06 #7d5d5d #a87d52 #c0ab81 #eddf95 #f6f6f3
+PAL hair white #1d1d21 #484e57 #8b9498 #b8bbbc #d8dcdc #ffffff
+PAL hair gray #0e0e0e #292929 #4b4b4b #777777 #aaaaaa #d9d9d9
+PAL hair blonde #331313 #552b15 #ac5d1f #e09e2b #fccf56 #ffe67d
+PAL hair sandy #1c0e06 #633e2c #99622d #bf9d5a #eddc7e #f6f6c2
+PAL hair strawberry #300700 #6a2800 #9c5900 #cca000 #faf080 #f6f6c2
+PAL hair gold #5c0d00 #902900 #e47100 #ffa913 #ffe453 #eefe7e
+PAL hair ginger #300500 #6a1a00 #9c3b01 #cc6901 #faa301 #ffe01e
+PAL hair carrot #5a1500 #8a2000 #ac2800 #ec673e #f68764 #ffb39c
+PAL hair redhead #260d14 #3e111a #73171e #9e1f1f #c7341b #e74716
+PAL hair red #300000 #870000 #a40712 #cb0000 #e21414 #f1583a
+PAL hair light_brown #1a0e04 #301b07 #60350f #7d4513 #ae682a #c88d58
+PAL hair chestnut #200c0d #3a130e #63200b #81310a #b6550e #d28102
+PAL hair dark_brown #050100 #160701 #290e02 #421603 #5f1f04 #792806
+PAL hair dark_gray #000000 #0e0e0e #1b1b1b #3b3b3b #7c7c7c #c1c1c1
+PAL hair black #000000 #080a0a #101414 #1c2222 #31313e #4a5057
+PAL hair raven #010107 #040b18 #061421 #071f2a #0d384d #1a5369
+PAL hair rose #30051f #6a1e4b #9c4373 #cc789d #fabbc6 #fae1e5
+PAL hair pink #330410 #71043a #b60a68 #e941aa #e976c4 #ea95d5
+PAL hair purple #13112d #2b225a #402e82 #7141b2 #a966dd #d085ed
+PAL hair violet #1e032e #30035c #380392 #3c07d8 #5662f3 #5792f2
+PAL hair navy #180716 #20102b #281e41 #322d6a #3c49ad #466ac9
+PAL hair blue #000027 #00005e #000091 #0041b4 #0074cb #1e85ef
+PAL hair green #000400 #001400 #002d00 #005000 #007c00 #00a700
+PAL cloth white #281820 #4d4a5d #958080 #c4b59f #e5e6c7 #ffffff
+PAL cloth brown #1d131e #411e05 #4b2b13 #62351c #744b30 #996b4a
+PAL cloth leather #2b1c1d #311210 #4b2b13 #704325 #75502d #9a6f37
+PAL cloth walnut #1d0f0e #3e2613 #62351c #744b30 #996b4a #a17c50
+PAL cloth yellow #301723 #5f2f25 #ba5b23 #d99431 #f3c03f #ffe360
+PAL cloth tan #3e2613 #684415 #986a20 #b78c41 #b7996a #cfc587
+PAL cloth orange #301723 #5f1d1b #9c3f23 #d75b1a #ef7e19 #ffa749
+PAL cloth rose #1d131e #301723 #562323 #77372b #8a3d28 #b05f3c
+PAL cloth maroon #1d131e #400b1f #551c22 #682121 #832121 #ae424a
+PAL cloth red #1d131e #400b1f #651117 #82171c #ab1e1e #cd2429
+PAL cloth pink #1d131e #54242e #6c3536 #ae424a #c36072 #e08080
+PAL cloth lavender #13112d #2b225a #402e82 #7141b2 #a966dd #d085ed
+PAL cloth purple #180716 #13112d #261044 #411357 #621e78 #813089
+PAL cloth blue #180716 #281e41 #322d6a #3c49ad #466ac9 #61a0ef
+PAL cloth navy #180716 #20102b #281e41 #322d6a #3c49ad #466ac9
+PAL cloth teal #180716 #1b2b47 #0e4e72 #156c99 #0098b2 #00cfdf
+PAL cloth bluegray #11150b #0b2b28 #2e403a #315b49 #557e85 #79979d
+PAL cloth forest #09131d #07391d #0b1f25 #0b2b28 #134507 #1b5502
+PAL cloth green #101820 #192832 #0b5c2f #214437 #2f8136 #64a42c
+PAL cloth sky #1a0d18 #313148 #586b90 #9fbbcb #c6eefd #ffffff
+PAL cloth slate #1d131e #31313e #4a5057 #818b8b #b3afa1 #e5e6c7
+PAL cloth gray #0e0e18 #201e2b #373340 #585561 #797580 #a2a0a4
+PAL cloth black #000000 #101414 #1c2222 #22282a #2a3034 #4a5057
+PAL cloth charcoal #000000 #130d14 #1c2222 #2a3034 #4a5057 #6e7675
+PAL metal steel #1d131e #4d4a5d #726b7e #867e7f #c4b59f #ffffff
+PAL metal ceramic #181009 #32251a #594435 #7d604d #ba9069 #fbe3b0
+PAL metal brass #1a1213 #61482c #836332 #af8a35 #fdd082 #fdf5cc
+PAL metal copper #691503 #7b2008 #973c23 #9d5427 #ec855c #ffc95a
+PAL metal bronze #4f2313 #6d4a00 #966600 #bf8200 #e7a820 #fbe3b0
+PAL metal iron #000000 #1b192b #29253a #343043 #484152 #726b7e
+PAL metal silver #1d131e #31313e #4a5057 #818b8b #d6e1d3 #ffffff
+PAL metal gold #2e2533 #6d4a00 #966600 #dc6f35 #ffc95a #ffff61
+PAL wood maple #2b1c1d #3e2613 #694733 #ae764b #c39753 #d7bd76
+PAL wood oak #2b1c1d #51221e #613025 #8f5030 #aa8550 #c39753
+PAL wood walnut #2b1c1d #43181c #5b3026 #723e2a #865e40 #926c42
+PAL wood mahogany #1d131e #43181c #51221e #682121 #803526 #8f4426
+ITEM arms_armour male 60 metal spritesheets/arms/armour/plate/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM arms_armour female 60 metal spritesheets/arms/armour/plate/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_5oclock_shadow male 111 hair spritesheets/beards/beard/5oclock_shadow/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_5oclock_shadow female 111 hair spritesheets/beards/beard/5oclock_shadow/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_beard male 110 hair spritesheets/beards/beard/basic/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_beard female 110 hair spritesheets/beards/beard/basic/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_bigstache male 111 hair spritesheets/beards/mustache/bigstache/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_bigstache female 111 hair spritesheets/beards/mustache/bigstache/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_chevron male 111 hair spritesheets/beards/mustache/chevron/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_chevron female 111 hair spritesheets/beards/mustache/chevron/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_handlebar male 111 hair spritesheets/beards/mustache/handlebar/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_handlebar female 111 hair spritesheets/beards/mustache/handlebar/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_medium male 110 hair spritesheets/beards/beard/medium/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_medium female 110 hair spritesheets/beards/beard/medium/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_mustache male 111 hair spritesheets/beards/mustache/basic/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_mustache female 111 hair spritesheets/beards/mustache/basic/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_trimmed male 110 hair spritesheets/beards/beard/trimmed/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_trimmed female 110 hair spritesheets/beards/beard/trimmed/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_winter male 110 hair spritesheets/beards/beard/winter/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM beards_winter female 110 hair spritesheets/beards/beard/winter/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM belt_mage female 90 variant spritesheets/torso/waist/belt_mage/ walk,spellcast,slash,hurt black,brown
+ITEM belt_robe male 70 variant spritesheets/torso/waist/belt_robe/male/ walk,spellcast,slash,hurt teal,white
+ITEM belt_robe female 70 variant spritesheets/torso/waist/belt_robe/female/ walk,spellcast,slash,hurt teal,white
+ITEM body male 10 body spritesheets/body/bodies/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM body female 10 body spritesheets/body/bodies/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM cape_solid male 85 cloth spritesheets/cape/solid/fg/ walk,idle,spellcast,slash,hurt -
+ITEM cape_solid male 5 cloth spritesheets/cape/solid/bg/ walk,idle,spellcast,slash,hurt -
+ITEM cape_solid female 85 cloth spritesheets/cape/solid/fg/ walk,idle,spellcast,slash,hurt -
+ITEM cape_solid female 5 cloth spritesheets/cape/solid/bg/ walk,idle,spellcast,slash,hurt -
+ITEM cape_tattered male 85 cloth spritesheets/cape/tattered/fg/ walk,idle,spellcast,slash,hurt -
+ITEM cape_tattered male 5 cloth spritesheets/cape/tattered/bg/ walk,idle,spellcast,slash,hurt -
+ITEM cape_tattered female 85 cloth spritesheets/cape/tattered/fg/ walk,idle,spellcast,slash,hurt -
+ITEM cape_tattered female 5 cloth spritesheets/cape/tattered/bg/ walk,idle,spellcast,slash,hurt -
+ITEM cape_trim male 90 cloth spritesheets/cape/trim/ walk,idle,spellcast,slash,hurt -
+ITEM cape_trim female 90 cloth spritesheets/cape/trim/ walk,idle,spellcast,slash,hurt -
+ITEM feet_armour male 15 metal spritesheets/feet/armour/plate/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_armour female 15 metal spritesheets/feet/armour/plate/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_boots_basic male 25 cloth spritesheets/feet/boots/basic/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_boots_basic female 25 cloth spritesheets/feet/boots/basic/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_boots_fold male 25 cloth spritesheets/feet/boots/fold/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_boots_fold female 25 cloth spritesheets/feet/boots/fold/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_boots_rim male 25 cloth spritesheets/feet/boots/rimmed/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_boots_rim female 25 cloth spritesheets/feet/boots/rimmed/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_shoes_basic male 15 cloth spritesheets/feet/shoes/basic/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_shoes_basic female 15 cloth spritesheets/feet/shoes/basic/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_shoes_revised male 15 cloth spritesheets/feet/shoes/revised/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_shoes_revised female 15 cloth spritesheets/feet/shoes/revised/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_shoes_sara male 15 cloth spritesheets/feet/shoes/sara/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_shoes_sara female 15 cloth spritesheets/feet/shoes/sara/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_slippers male 15 cloth spritesheets/feet/slippers/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM feet_slippers female 15 cloth spritesheets/feet/slippers/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_afro male 120 hair spritesheets/hair/afro/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_afro female 120 hair spritesheets/hair/afro/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_bangs male 120 hair spritesheets/hair/bangs/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_bangs female 120 hair spritesheets/hair/bangs/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_bangsshort male 120 hair spritesheets/hair/bangsshort/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_bangsshort female 120 hair spritesheets/hair/bangsshort/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_bedhead male 120 hair spritesheets/hair/bedhead/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_bedhead female 120 hair spritesheets/hair/bedhead/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_bob male 120 hair spritesheets/hair/bob/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_bob female 120 hair spritesheets/hair/bob/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_buzzcut male 120 hair spritesheets/hair/buzzcut/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_buzzcut female 120 hair spritesheets/hair/buzzcut/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_cornrows male 120 hair spritesheets/hair/cornrows/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_cornrows female 120 hair spritesheets/hair/cornrows/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_cowlick male 120 hair spritesheets/hair/cowlick/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_cowlick female 120 hair spritesheets/hair/cowlick/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_curly_long male 120 hair spritesheets/hair/curly_long/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_curly_long female 120 hair spritesheets/hair/curly_long/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_curly_short male 120 hair spritesheets/hair/curly_short/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_curly_short female 120 hair spritesheets/hair/curly_short/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_curtains male 120 hair spritesheets/hair/curtains/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_curtains female 120 hair spritesheets/hair/curtains/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_dreadlocks_short male 120 hair spritesheets/hair/dreadlocks_short/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_dreadlocks_short female 120 hair spritesheets/hair/dreadlocks_short/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_long male 120 hair spritesheets/hair/long/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_long female 120 hair spritesheets/hair/long/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_messy1 male 120 hair spritesheets/hair/messy1/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_messy1 female 120 hair spritesheets/hair/messy1/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_mop male 120 hair spritesheets/hair/mop/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_mop female 120 hair spritesheets/hair/mop/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_natural male 120 hair spritesheets/hair/natural/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_natural female 120 hair spritesheets/hair/natural/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_parted male 120 hair spritesheets/hair/parted/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_parted female 120 hair spritesheets/hair/parted/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_pixie male 120 hair spritesheets/hair/pixie/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_pixie female 120 hair spritesheets/hair/pixie/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_spiked male 120 hair spritesheets/hair/spiked/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hair_spiked female 120 hair spritesheets/hair/spiked/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_bandana male 120 cloth spritesheets/hat/cloth/bandana/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_bandana female 120 cloth spritesheets/hat/cloth/bandana/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_bicorne_athwart_basic_skull male 131 variant spritesheets/hat/pirate/bicorne/athwart/basic/skull/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_bicorne_athwart_basic_skull female 131 variant spritesheets/hat/pirate/bicorne/athwart/basic/skull/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_bicorne_athwart_captain male 130 variant spritesheets/hat/pirate/bicorne/athwart/captain/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_bicorne_athwart_captain female 130 variant spritesheets/hat/pirate/bicorne/athwart/captain/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_cap_leather male 130 variant spritesheets/hat/cloth/leather_cap/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_cap_leather female 130 variant spritesheets/hat/cloth/leather_cap/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_cap_leather_feather male 131 variant spritesheets/hat/cloth/leather_cap/feather/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_cap_leather_feather female 131 variant spritesheets/hat/cloth/leather_cap/feather/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_formal_bowler male 130 variant spritesheets/hat/formal/bowler/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_formal_bowler female 130 variant spritesheets/hat/formal/bowler/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_formal_crown male 130 variant spritesheets/hat/formal/crown/adult/ walk,idle,sit,emote,spellcast,slash,hurt crown_gold
+ITEM hat_formal_crown female 130 variant spritesheets/hat/formal/crown/adult/ walk,idle,sit,emote,spellcast,slash,hurt crown_gold
+ITEM hat_formal_tiara male 130 variant spritesheets/hat/formal/tiara/adult/ walk,idle,sit,emote,spellcast,slash,hurt gold,silver
+ITEM hat_formal_tiara female 130 variant spritesheets/hat/formal/tiara/adult/ walk,idle,sit,emote,spellcast,slash,hurt gold,silver
+ITEM hat_formal_tophat male 130 variant spritesheets/hat/formal/tophat/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_formal_tophat female 130 variant spritesheets/hat/formal/tophat/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_helmet_armet male 130 metal spritesheets/hat/helmet/armet/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_armet female 130 metal spritesheets/hat/helmet/armet/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_barbarian male 130 metal spritesheets/hat/helmet/barbarian/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_barbarian female 130 metal spritesheets/hat/helmet/barbarian/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_barbarian_nasal male 130 metal spritesheets/hat/helmet/barbarian_nasal/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_barbarian_nasal female 130 metal spritesheets/hat/helmet/barbarian_nasal/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_barbarian_viking male 130 metal spritesheets/hat/helmet/barbarian_viking/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_barbarian_viking female 130 metal spritesheets/hat/helmet/barbarian_viking/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_barbuta male 130 metal spritesheets/hat/helmet/barbuta/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_barbuta female 130 metal spritesheets/hat/helmet/barbuta/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_bascinet male 130 metal spritesheets/hat/helmet/bascinet/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_bascinet female 130 metal spritesheets/hat/helmet/bascinet/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_bascinet_round male 130 metal spritesheets/hat/helmet/bascinet_round/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_bascinet_round female 130 metal spritesheets/hat/helmet/bascinet_round/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_close male 130 metal spritesheets/hat/helmet/close/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_close female 130 metal spritesheets/hat/helmet/close/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_flattop male 130 metal spritesheets/hat/helmet/flattop/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_flattop female 130 metal spritesheets/hat/helmet/flattop/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_greathelm male 130 metal spritesheets/hat/helmet/greathelm/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_greathelm female 130 metal spritesheets/hat/helmet/greathelm/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_horned male 130 metal spritesheets/hat/helmet/horned/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_horned female 130 metal spritesheets/hat/helmet/horned/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_kettle male 135 metal spritesheets/hat/helmet/kettle/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_kettle female 135 metal spritesheets/hat/helmet/kettle/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_nasal male 130 metal spritesheets/hat/helmet/nasal/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_nasal female 130 metal spritesheets/hat/helmet/nasal/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_norman male 135 metal spritesheets/hat/helmet/norman/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_norman female 135 metal spritesheets/hat/helmet/norman/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_spangenhelm male 130 metal spritesheets/hat/helmet/spangenhelm/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_spangenhelm female 130 metal spritesheets/hat/helmet/spangenhelm/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_spangenhelm_viking male 130 metal spritesheets/hat/helmet/spangenhelm_viking/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_spangenhelm_viking female 130 metal spritesheets/hat/helmet/spangenhelm_viking/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_sugarloaf male 130 metal spritesheets/hat/helmet/sugarloaf/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_helmet_sugarloaf female 130 metal spritesheets/hat/helmet/sugarloaf/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_holiday_santa male 131 variant spritesheets/hat/holiday/santa/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_holiday_santa female 131 variant spritesheets/hat/holiday/santa/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_hood_cloth male 130 cloth spritesheets/hat/cloth/hood/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_hood_cloth female 130 cloth spritesheets/hat/cloth/hood/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM hat_magic_celestial male 130 variant spritesheets/hat/magic/celestial/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_magic_celestial female 130 variant spritesheets/hat/magic/celestial/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_magic_celestial_moon male 130 variant spritesheets/hat/magic/celestial_moon/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_magic_celestial_moon female 130 variant spritesheets/hat/magic/celestial_moon/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_magic_wizard male 130 variant spritesheets/hat/magic/wizard/base/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_magic_wizard female 130 variant spritesheets/hat/magic/wizard/base/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_magic_wizard_belt male 131 variant spritesheets/hat/magic/wizard/belt/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_magic_wizard_belt female 131 variant spritesheets/hat/magic/wizard/belt/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_tricorne male 130 variant spritesheets/hat/pirate/tricorne/basic/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_tricorne female 130 variant spritesheets/hat/pirate/tricorne/basic/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_tricorne_captain male 130 variant spritesheets/hat/pirate/tricorne/captain/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_tricorne_captain female 130 variant spritesheets/hat/pirate/tricorne/captain/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_tricorne_captain_skull male 131 variant spritesheets/hat/pirate/tricorne/captain/skull/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM hat_tricorne_captain_skull female 131 variant spritesheets/hat/pirate/tricorne/captain/skull/adult/ walk,idle,sit,emote,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM heads_alien male 100 body spritesheets/head/heads/alien/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_alien female 100 body spritesheets/head/heads/alien/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_boarman male 100 body spritesheets/head/heads/boarman/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_boarman female 100 body spritesheets/head/heads/boarman/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_frankenstein male 100 body spritesheets/head/heads/frankenstein/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_frankenstein female 100 body spritesheets/head/heads/frankenstein/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_goblin male 100 body spritesheets/head/heads/goblin/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_goblin female 100 body spritesheets/head/heads/goblin/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_female male 100 body spritesheets/head/heads/human/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_female female 100 body spritesheets/head/heads/human/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_female_elderly male 100 body spritesheets/head/heads/human/female_elderly/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_female_elderly female 100 body spritesheets/head/heads/human/female_elderly/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_female_small male 100 body spritesheets/head/heads/human/female_small/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_female_small female 100 body spritesheets/head/heads/human/female_small/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_male male 100 body spritesheets/head/heads/human/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_male female 100 body spritesheets/head/heads/human/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_male_elderly male 100 body spritesheets/head/heads/human/male_elderly/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_male_elderly female 100 body spritesheets/head/heads/human/male_elderly/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_male_gaunt male 100 body spritesheets/head/heads/human/male_gaunt/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_male_gaunt female 100 body spritesheets/head/heads/human/male_gaunt/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_male_plump male 100 body spritesheets/head/heads/human/male_plump/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_human_male_plump female 100 body spritesheets/head/heads/human/male_plump/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_lizard_female male 100 body spritesheets/head/heads/lizard/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_lizard_female female 100 body spritesheets/head/heads/lizard/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_lizard_male male 100 body spritesheets/head/heads/lizard/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_lizard_male female 100 body spritesheets/head/heads/lizard/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_minotaur male 100 body spritesheets/head/heads/minotaur/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_minotaur female 100 body spritesheets/head/heads/minotaur/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_minotaur_female male 100 body spritesheets/head/heads/minotaur/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_minotaur_female female 100 body spritesheets/head/heads/minotaur/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_mouse male 100 body spritesheets/head/heads/mouse/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_mouse female 100 body spritesheets/head/heads/mouse/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_orc_female male 100 body spritesheets/head/heads/orc/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_orc_female female 100 body spritesheets/head/heads/orc/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_orc_male male 100 body spritesheets/head/heads/orc/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_orc_male female 100 body spritesheets/head/heads/orc/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_pig male 100 body spritesheets/head/heads/pig/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_pig female 100 body spritesheets/head/heads/pig/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_rabbit male 100 body spritesheets/head/heads/rabbit/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_rabbit female 100 body spritesheets/head/heads/rabbit/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_rat male 100 body spritesheets/head/heads/rat/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_rat female 100 body spritesheets/head/heads/rat/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_sheep male 100 body spritesheets/head/heads/sheep/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_sheep female 100 body spritesheets/head/heads/sheep/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_skeleton male 100 cloth spritesheets/head/heads/skeleton/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_skeleton female 100 cloth spritesheets/head/heads/skeleton/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_troll male 100 body spritesheets/head/heads/troll/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_troll female 100 body spritesheets/head/heads/troll/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_vampire male 100 body spritesheets/head/heads/vampire/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_vampire female 100 body spritesheets/head/heads/vampire/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_wolf_female male 100 body spritesheets/head/heads/wolf/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_wolf_female female 100 body spritesheets/head/heads/wolf/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_wolf_male male 100 body spritesheets/head/heads/wolf/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_wolf_male female 100 body spritesheets/head/heads/wolf/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_zombie male 100 body spritesheets/head/heads/zombie/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM heads_zombie female 100 body spritesheets/head/heads/zombie/adult/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_armour male 20 metal spritesheets/legs/armour/plate/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_armour female 20 metal spritesheets/legs/armour/plate/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_cuffed male 20 cloth spritesheets/legs/cuffed/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_cuffed female 20 cloth spritesheets/legs/cuffed/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_formal male 20 cloth spritesheets/legs/formal/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_formal female 20 cloth spritesheets/legs/formal/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_leggings male 20 cloth spritesheets/legs/leggings/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_leggings female 20 cloth spritesheets/legs/leggings/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_pantaloons male 20 cloth spritesheets/legs/pantaloons/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_pantaloons female 20 cloth spritesheets/legs/pantaloons/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_pants male 20 cloth spritesheets/legs/pants/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_pants female 20 cloth spritesheets/legs/pants/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_pants2 male 20 cloth spritesheets/legs/pants2/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_pants2 female 20 cloth spritesheets/legs/pants2/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_shorts male 20 cloth spritesheets/legs/shorts/shorts/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_shorts female 20 cloth spritesheets/legs/shorts/shorts/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_skirt_belle female 20 cloth spritesheets/legs/skirts/belle/thin/ walk,idle,emote,spellcast,slash,hurt -
+ITEM legs_skirts_plain male 20 cloth spritesheets/legs/skirts/plain/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_skirts_plain female 20 cloth spritesheets/legs/skirts/plain/thin/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM legs_skirts_slit male 20 cloth spritesheets/legs/skirts/slit/thin/ walk,idle,emote,spellcast,slash,hurt -
+ITEM legs_skirts_slit female 20 cloth spritesheets/legs/skirts/slit/thin/ walk,idle,emote,spellcast,slash,hurt -
+ITEM quiver male 8 variant spritesheets/quiver/ walk,spellcast,slash,hurt quiver
+ITEM quiver female 8 variant spritesheets/quiver/ walk,spellcast,slash,hurt quiver
+ITEM shield_crusader male 2 variant spritesheets/shield/crusader/bg/ walk,spellcast,slash,hurt crusader
+ITEM shield_crusader male 110 variant spritesheets/shield/crusader/fg/male/ walk,spellcast,slash,hurt crusader
+ITEM shield_crusader female 2 variant spritesheets/shield/crusader/bg/ walk,spellcast,slash,hurt crusader
+ITEM shield_crusader female 110 variant spritesheets/shield/crusader/fg/female/ walk,spellcast,slash,hurt crusader
+ITEM shield_heater_revised_paint male 3 cloth spritesheets/shield/heater/revised/paint/bg/ walk,idle -
+ITEM shield_heater_revised_paint male 111 cloth spritesheets/shield/heater/revised/paint/fg/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM shield_heater_revised_paint female 3 cloth spritesheets/shield/heater/revised/paint/bg/ walk,idle -
+ITEM shield_heater_revised_paint female 111 cloth spritesheets/shield/heater/revised/paint/fg/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM shield_heater_revised_trim male 6 metal spritesheets/shield/heater/revised/trim/bg/ walk,idle,sit,emote,spellcast -
+ITEM shield_heater_revised_trim male 115 metal spritesheets/shield/heater/revised/trim/fg/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM shield_heater_revised_trim female 6 metal spritesheets/shield/heater/revised/trim/bg/ walk,idle,sit,emote,spellcast -
+ITEM shield_heater_revised_trim female 115 metal spritesheets/shield/heater/revised/trim/fg/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM shield_round male 110 variant spritesheets/shield/round/ walk,slash brown,gold,silver
+ITEM shield_round female 110 variant spritesheets/shield/round/ walk,slash brown,gold,silver
+ITEM shield_spartan male 2 variant spritesheets/shield/spartan/bg/ walk,spellcast,slash,hurt spartan
+ITEM shield_spartan male 110 variant spritesheets/shield/spartan/fg/ walk,spellcast,slash,hurt spartan
+ITEM shield_spartan female 2 variant spritesheets/shield/spartan/bg/ walk,spellcast,slash,hurt spartan
+ITEM shield_spartan female 110 variant spritesheets/shield/spartan/fg/ walk,spellcast,slash,hurt spartan
+ITEM tail_lizard male 85 body spritesheets/body/tail/lizard/adult/fg/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM tail_lizard male 5 body spritesheets/body/tail/lizard/adult/bg/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM tail_lizard female 85 body spritesheets/body/tail/lizard/adult/fg/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM tail_lizard female 5 body spritesheets/body/tail/lizard/adult/bg/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM tail_wolf_fluffy male 125 variant spritesheets/body/tail/fluffy/adult/fg/ walk,idle,sit,emote,spellcast,slash,hurt black,navy,purple,red,blue
+ITEM tail_wolf_fluffy male 5 variant spritesheets/body/tail/fluffy/adult/bg/ walk,idle,sit,emote,spellcast,slash,hurt black,navy,purple,red,blue
+ITEM tail_wolf_fluffy female 125 variant spritesheets/body/tail/fluffy/adult/fg/ walk,idle,sit,emote,spellcast,slash,hurt black,navy,purple,red,blue
+ITEM tail_wolf_fluffy female 5 variant spritesheets/body/tail/fluffy/adult/bg/ walk,idle,sit,emote,spellcast,slash,hurt black,navy,purple,red,blue
+ITEM torso_armour_leather male 60 cloth spritesheets/torso/armour/leather/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_armour_leather female 60 cloth spritesheets/torso/armour/leather/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_armour_plate male 60 metal spritesheets/torso/armour/plate/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_armour_plate female 60 metal spritesheets/torso/armour/plate/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_bandages male 110 variant spritesheets/torso/bandage/male/ walk,spellcast,slash,hurt white
+ITEM torso_bandages female 110 variant spritesheets/torso/bandage/female/ walk,spellcast,slash,hurt white
+ITEM torso_chainmail male 50 metal spritesheets/torso/chainmail/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_chainmail female 50 metal spritesheets/torso/chainmail/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_blouse_longsleeve female 35 variant spritesheets/torso/clothes/blouse_longsleeve/female/ walk,spellcast,slash,hurt black,maroon,navy,forest,leather
+ITEM torso_clothes_longsleeve male 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve female 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve2 male 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve2/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve2 female 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve2/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve2_cardigan male 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve2_cardigan/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve2_cardigan female 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve2_cardigan/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve2_scoop male 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve2_scoop/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve2_scoop female 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve2_scoop/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve2_vneck male 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve2_vneck/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve2_vneck female 35 cloth spritesheets/torso/clothes/longsleeve/longsleeve2_vneck/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_longsleeve_formal male 35 variant spritesheets/torso/clothes/longsleeve/formal/male/ walk,spellcast,slash,hurt white
+ITEM torso_clothes_longsleeve_laced male 35 variant spritesheets/torso/clothes/longsleeve/laced/male/ walk,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM torso_clothes_robe female 35 variant spritesheets/torso/clothes/robe/female/ walk,spellcast,slash,hurt black,brown,purple,red,blue
+ITEM torso_clothes_shortsleeve male 35 cloth spritesheets/torso/clothes/shortsleeve/shortsleeve/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_shortsleeve female 35 cloth spritesheets/torso/clothes/shortsleeve/shortsleeve/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_shortsleeve_polo male 35 cloth spritesheets/torso/clothes/shortsleeve/shortsleeve_polo/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_shortsleeve_polo female 35 cloth spritesheets/torso/clothes/shortsleeve/shortsleeve_polo/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_sleeveless male 35 variant spritesheets/torso/clothes/sleeveless/sleeveless/male/ walk,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM torso_clothes_sleeveless female 35 variant spritesheets/torso/clothes/sleeveless/sleeveless/female/ walk,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM torso_clothes_sleeveless_striped male 35 variant spritesheets/torso/clothes/sleeveless/striped/male/ walk,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM torso_clothes_sleeveless_tanktop female 35 variant spritesheets/torso/clothes/sleeveless/tanktop/female/ walk,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM torso_clothes_tshirt male 35 cloth spritesheets/torso/clothes/shortsleeve/tshirt/male/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_tshirt female 35 cloth spritesheets/torso/clothes/shortsleeve/tshirt/female/ walk,idle,sit,emote,spellcast,slash,hurt -
+ITEM torso_clothes_tunic female 35 variant spritesheets/torso/clothes/tunic/female/ walk,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM torso_clothes_vest male 45 variant spritesheets/torso/clothes/vest/male/ walk,idle,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM torso_clothes_vest_open male 45 variant spritesheets/torso/clothes/vest_open/male/ walk,idle,spellcast,slash,hurt black,brown,maroon,navy,forest
+ITEM weapon_blunt_flail male 9 variant spritesheets/weapon/blunt/flail/behind/ walk,hurt flail
+ITEM weapon_blunt_flail male 140 variant spritesheets/weapon/blunt/flail/ walk,hurt flail
+ITEM weapon_blunt_flail female 9 variant spritesheets/weapon/blunt/flail/behind/ walk,hurt flail
+ITEM weapon_blunt_flail female 140 variant spritesheets/weapon/blunt/flail/ walk,hurt flail
+ITEM weapon_blunt_mace male 140 variant spritesheets/weapon/blunt/mace/ walk,hurt mace
+ITEM weapon_blunt_mace male 9 variant spritesheets/weapon/blunt/mace/universal_behind/ walk,hurt mace
+ITEM weapon_blunt_mace female 140 variant spritesheets/weapon/blunt/mace/ walk,hurt mace
+ITEM weapon_blunt_mace female 9 variant spritesheets/weapon/blunt/mace/universal_behind/ walk,hurt mace
+ITEM weapon_blunt_waraxe male 9 variant spritesheets/weapon/blunt/waraxe/behind/ walk waraxe
+ITEM weapon_blunt_waraxe male 140 variant spritesheets/weapon/blunt/waraxe/ walk,hurt waraxe
+ITEM weapon_blunt_waraxe female 9 variant spritesheets/weapon/blunt/waraxe/behind/ walk waraxe
+ITEM weapon_blunt_waraxe female 140 variant spritesheets/weapon/blunt/waraxe/ walk,hurt waraxe
+ITEM weapon_magic_crystal male 140 variant spritesheets/weapon/magic/crystal/universal/foreground/ walk,hurt blue,orange,green
+ITEM weapon_magic_crystal male 9 variant spritesheets/weapon/magic/crystal/universal/background/ walk,hurt blue,orange,green
+ITEM weapon_magic_crystal female 140 variant spritesheets/weapon/magic/crystal/universal/foreground/ walk,hurt blue,orange,green
+ITEM weapon_magic_crystal female 9 variant spritesheets/weapon/magic/crystal/universal/background/ walk,hurt blue,orange,green
+ITEM weapon_magic_gnarled male 140 variant spritesheets/weapon/magic/gnarled/universal/foreground/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_gnarled male 9 variant spritesheets/weapon/magic/gnarled/universal/background/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_gnarled female 140 variant spritesheets/weapon/magic/gnarled/universal/foreground/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_gnarled female 9 variant spritesheets/weapon/magic/gnarled/universal/background/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_loop male 140 variant spritesheets/weapon/magic/loop/universal/foreground/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_loop male 9 variant spritesheets/weapon/magic/loop/universal/background/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_loop female 140 variant spritesheets/weapon/magic/loop/universal/foreground/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_loop female 9 variant spritesheets/weapon/magic/loop/universal/background/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_s male 140 variant spritesheets/weapon/magic/s/universal/foreground/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_s male 9 variant spritesheets/weapon/magic/s/universal/background/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_s female 140 variant spritesheets/weapon/magic/s/universal/foreground/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_s female 9 variant spritesheets/weapon/magic/s/universal/background/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_magic_simple male 140 variant spritesheets/weapon/magic/simple/foreground/ walk,spellcast,hurt simple
+ITEM weapon_magic_simple male 9 variant spritesheets/weapon/magic/simple/background/ walk,spellcast,hurt simple
+ITEM weapon_magic_simple female 140 variant spritesheets/weapon/magic/simple/foreground/ walk,spellcast,hurt simple
+ITEM weapon_magic_simple female 9 variant spritesheets/weapon/magic/simple/background/ walk,spellcast,hurt simple
+ITEM weapon_polearm_scythe male 140 variant spritesheets/weapon/polearm/scythe/ walk,hurt scythe
+ITEM weapon_polearm_scythe male 9 variant spritesheets/weapon/polearm/scythe/universal_behind/ walk,hurt scythe
+ITEM weapon_polearm_scythe female 140 variant spritesheets/weapon/polearm/scythe/ walk,hurt scythe
+ITEM weapon_polearm_scythe female 9 variant spritesheets/weapon/polearm/scythe/universal_behind/ walk,hurt scythe
+ITEM weapon_polearm_spear male 140 variant spritesheets/weapon/polearm/spear/foreground/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_polearm_spear male 9 variant spritesheets/weapon/polearm/spear/background/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_polearm_spear female 140 variant spritesheets/weapon/polearm/spear/foreground/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_polearm_spear female 9 variant spritesheets/weapon/polearm/spear/background/ walk,hurt medium,dark,light,steel,iron
+ITEM weapon_sword_arming male 140 variant spritesheets/weapon/sword/arming/universal/fg/ walk,idle,hurt steel,iron,gold,bronze
+ITEM weapon_sword_arming male 9 variant spritesheets/weapon/sword/arming/universal/bg/ walk,idle,hurt steel,iron,gold,bronze
+ITEM weapon_sword_arming female 140 variant spritesheets/weapon/sword/arming/universal/fg/ walk,idle,hurt steel,iron,gold,bronze
+ITEM weapon_sword_arming female 9 variant spritesheets/weapon/sword/arming/universal/bg/ walk,idle,hurt steel,iron,gold,bronze
+ITEM weapon_sword_dagger male 140 variant spritesheets/weapon/sword/dagger/ walk,slash,hurt dagger
+ITEM weapon_sword_dagger male 9 variant spritesheets/weapon/sword/dagger/behind/ walk,slash dagger
+ITEM weapon_sword_dagger female 140 variant spritesheets/weapon/sword/dagger/ walk,slash,hurt dagger
+ITEM weapon_sword_dagger female 9 variant spritesheets/weapon/sword/dagger/behind/ walk,slash dagger
+ITEM weapon_sword_longsword male 140 variant spritesheets/weapon/sword/longsword/ walk,hurt longsword
+ITEM weapon_sword_longsword male 9 variant spritesheets/weapon/sword/longsword/universal_behind/ walk,hurt longsword
+ITEM weapon_sword_longsword female 140 variant spritesheets/weapon/sword/longsword/ walk,hurt longsword
+ITEM weapon_sword_longsword female 9 variant spritesheets/weapon/sword/longsword/universal_behind/ walk,hurt longsword
+ITEM weapon_sword_rapier male 140 variant spritesheets/weapon/sword/rapier/ walk,hurt rapier
+ITEM weapon_sword_rapier male 9 variant spritesheets/weapon/sword/rapier/universal_behind/ walk rapier
+ITEM weapon_sword_rapier female 140 variant spritesheets/weapon/sword/rapier/ walk,hurt rapier
+ITEM weapon_sword_rapier female 9 variant spritesheets/weapon/sword/rapier/universal_behind/ walk rapier
+ITEM weapon_sword_saber male 140 variant spritesheets/weapon/sword/saber/ walk,hurt saber
+ITEM weapon_sword_saber male 9 variant spritesheets/weapon/sword/saber/universal_behind/ walk,hurt saber
+ITEM weapon_sword_saber female 140 variant spritesheets/weapon/sword/saber/ walk,hurt saber
+ITEM weapon_sword_saber female 9 variant spritesheets/weapon/sword/saber/universal_behind/ walk,hurt saber
+LOOK casual 30 male,female light,amber,olive,taupe,bronze,brown,black head:male=heads_human_male|heads_human_male|heads_human_male|heads_human_male|heads_human_male_plump|heads_human_male_gaunt head:female=heads_human_female|heads_human_female|heads_human_female|heads_human_female|heads_human_female_small hair=hair_bob|hair_afro|hair_bangs|hair_bedhead|hair_buzzcut|hair_cornrows|hair_cowlick|hair_curly_short|hair_curly_long|hair_curtains|hair_bangsshort|hair_messy1|hair_pixie|hair_spiked|hair_long|hair_parted|hair_mop|hair_natural|hair_dreadlocks_short beard:male=-|-|-|-|beards_5oclock_shadow|beards_trimmed|beards_beard|beards_mustache|beards_medium|beards_bigstache hat=-|-|-|-|-|-|-|hat_cap_leather|hat_formal_bowler|hat_formal_tophat|hat_holiday_santa shirt=torso_clothes_shortsleeve|torso_clothes_shortsleeve_polo|torso_clothes_longsleeve|torso_clothes_longsleeve2|torso_clothes_longsleeve2_vneck|torso_clothes_sleeveless_tanktop|torso_clothes_sleeveless|torso_clothes_tshirt|torso_clothes_longsleeve2_cardigan legs:male=legs_pants|legs_pants2|legs_shorts|legs_cuffed legs:female=legs_skirts_plain|legs_pants|legs_pants2|legs_shorts|legs_cuffed feet=feet_shoes_basic|feet_boots_basic|feet_shoes_sara|feet_boots_fold|feet_shoes_revised
+LOOK knight 9 male,female light,amber,olive,taupe,bronze,brown,black head:male=heads_human_male|heads_human_male|heads_human_male|heads_human_male|heads_human_male_plump|heads_human_male_gaunt head:female=heads_human_female|heads_human_female|heads_human_female|heads_human_female|heads_human_female_small hair=hair_buzzcut|hair_bob|hair_messy1|hair_parted|hair_spiked|hair_cowlick|hair_bedhead hat=hat_helmet_armet|hat_helmet_barbuta|hat_helmet_bascinet|hat_helmet_close|hat_helmet_greathelm|hat_helmet_flattop|hat_helmet_sugarloaf|hat_helmet_norman|hat_helmet_nasal|hat_helmet_kettle|hat_helmet_bascinet_round shirt=torso_clothes_longsleeve armor=torso_armour_plate|torso_armour_plate|torso_chainmail arms=arms_armour legs=legs_armour|legs_pants feet=feet_armour cape=-|-|cape_solid weapon=weapon_sword_arming|weapon_sword_arming|weapon_sword_longsword shield=shield_heater_revised_paint|shield_heater_revised_trim|shield_crusader|shield_spartan|shield_round|-
+LOOK barbarian 7 male,male,female light,amber,olive,taupe,bronze,brown,black head:male=heads_human_male|heads_human_male|heads_human_male|heads_human_male|heads_human_male_plump|heads_human_male_gaunt head:female=heads_human_female|heads_human_female|heads_human_female|heads_human_female|heads_human_female_small hair=hair_long|hair_dreadlocks_short|hair_messy1|hair_curly_long|hair_buzzcut beard:male=beards_beard|beards_winter|beards_medium|beards_trimmed hat=hat_helmet_barbarian|hat_helmet_barbarian_viking|hat_helmet_horned|hat_helmet_spangenhelm_viking|hat_helmet_barbarian_nasal|- shirt=-|torso_clothes_sleeveless_tanktop|torso_clothes_sleeveless armor=torso_armour_leather|- legs=legs_pants|legs_shorts|legs_pants2 feet=feet_boots_basic|feet_boots_fold weapon=weapon_blunt_waraxe|weapon_blunt_mace|weapon_blunt_flail|weapon_blunt_waraxe shield=-|-|shield_round
+LOOK ranger 7 male,female light,amber,olive,taupe,bronze,brown,black head:male=heads_human_male|heads_human_male|heads_human_male|heads_human_male|heads_human_male_plump|heads_human_male_gaunt head:female=heads_human_female|heads_human_female|heads_human_female|heads_human_female|heads_human_female_small hair=hair_bob|hair_afro|hair_bangs|hair_bedhead|hair_buzzcut|hair_cornrows|hair_cowlick|hair_curly_short|hair_curly_long|hair_curtains|hair_bangsshort|hair_messy1|hair_pixie|hair_spiked|hair_long|hair_parted|hair_mop|hair_natural|hair_dreadlocks_short hat=hat_hood_cloth|hat_hood_cloth|-|hat_cap_leather_feather shirt=torso_clothes_longsleeve|torso_clothes_longsleeve2 armor=torso_armour_leather cape=cape_solid|cape_tattered|- legs=legs_pants|legs_pants2|legs_leggings feet=feet_boots_basic|feet_boots_fold|feet_boots_rim weapon=weapon_polearm_spear|weapon_sword_dagger|weapon_polearm_spear back=quiver
+LOOK wizard 6 male,female light,amber,olive,taupe,bronze,brown,black head:male=heads_human_male_elderly|heads_human_male|heads_human_male_gaunt head:female=heads_human_female_elderly|heads_human_female hair=hair_long|hair_bob|hair_curly_long|hair_parted beard:male=beards_winter|beards_beard|beards_medium|- hat=hat_magic_wizard|hat_magic_wizard_belt|hat_magic_celestial|hat_magic_celestial_moon|- shirt=torso_clothes_robe belt=belt_robe|belt_mage|- feet=feet_slippers|feet_shoes_basic weapon=weapon_magic_gnarled|weapon_magic_simple|weapon_magic_crystal|weapon_magic_s|weapon_magic_loop
+LOOK pirate 5 male,female light,amber,olive,taupe,bronze,brown,black head:male=heads_human_male|heads_human_male|heads_human_male|heads_human_male|heads_human_male_plump|heads_human_male_gaunt head:female=heads_human_female|heads_human_female|heads_human_female|heads_human_female|heads_human_female_small hair=hair_bob|hair_afro|hair_bangs|hair_bedhead|hair_buzzcut|hair_cornrows|hair_cowlick|hair_curly_short|hair_curly_long|hair_curtains|hair_bangsshort|hair_messy1|hair_pixie|hair_spiked|hair_long|hair_parted|hair_mop|hair_natural|hair_dreadlocks_short beard:male=beards_mustache|beards_handlebar|beards_beard|beards_chevron|- hat=hat_tricorne|hat_tricorne_captain|hat_bicorne_athwart_captain|hat_bicorne_athwart_basic_skull|hat_tricorne_captain_skull|hat_bandana shirt=torso_clothes_longsleeve_laced|torso_clothes_sleeveless_striped|torso_clothes_longsleeve2_scoop vest=torso_clothes_vest_open|torso_clothes_vest|- legs=legs_pantaloons|legs_pants feet=feet_boots_basic|feet_boots_fold weapon=weapon_sword_saber|weapon_sword_rapier|weapon_sword_saber
+LOOK royal 4 male,female light,amber,olive,taupe,bronze,brown,black head:male=heads_human_male|heads_human_male|heads_human_male|heads_human_male|heads_human_male_plump|heads_human_male_gaunt head:female=heads_human_female|heads_human_female|heads_human_female|heads_human_female|heads_human_female_small hair=hair_bob|hair_afro|hair_bangs|hair_bedhead|hair_buzzcut|hair_cornrows|hair_cowlick|hair_curly_short|hair_curly_long|hair_curtains|hair_bangsshort|hair_messy1|hair_pixie|hair_spiked|hair_long|hair_parted|hair_mop|hair_natural|hair_dreadlocks_short hat:male=hat_formal_crown hat:female=hat_formal_tiara|hat_formal_crown shirt:male=torso_clothes_longsleeve_formal|torso_clothes_longsleeve_laced shirt:female=torso_clothes_blouse_longsleeve cape=cape_trim|cape_solid legs:male=legs_formal|legs_pants legs:female=legs_skirt_belle|legs_skirts_slit|legs_formal feet=feet_shoes_revised|feet_boots_rim weapon=-|-|weapon_sword_rapier
+LOOK orc 7 male,female green,dark_green,bright_green,pale_green head:male=heads_orc_male|heads_orc_male|heads_goblin|heads_troll head:female=heads_orc_female|heads_orc_female|heads_goblin hair=-|-|hair_long|hair_buzzcut|hair_dreadlocks_short hat=-|-|hat_helmet_barbarian|hat_helmet_horned|hat_helmet_spangenhelm shirt=-|torso_clothes_sleeveless|torso_clothes_sleeveless_tanktop armor=torso_armour_leather|-|torso_armour_leather legs=legs_pants|legs_shorts|legs_pants2 feet=-|feet_boots_basic|feet_boots_fold weapon=weapon_blunt_waraxe|weapon_blunt_mace|weapon_blunt_flail shield=-|-|shield_round
+LOOK beast 9 male,female fur_black,fur_brown,fur_copper,fur_gold,fur_grey,fur_tan,fur_white head:male=heads_wolf_male|heads_wolf_male|heads_minotaur|heads_boarman|heads_rabbit|heads_mouse|heads_rat|heads_sheep|heads_pig head:female=heads_wolf_female|heads_wolf_female|heads_minotaur_female|heads_rabbit|heads_mouse|heads_sheep shirt=torso_clothes_shortsleeve|torso_clothes_shortsleeve_polo|torso_clothes_longsleeve|torso_clothes_longsleeve2|torso_clothes_longsleeve2_vneck|torso_clothes_sleeveless_tanktop|torso_clothes_sleeveless|torso_clothes_tshirt|torso_clothes_longsleeve2_cardigan armor=-|-|-|torso_armour_leather legs=legs_pants|legs_pants2|legs_shorts|legs_cuffed feet=-|feet_shoes_basic|feet_boots_basic|feet_shoes_sara|feet_boots_fold|feet_shoes_revised tail=-|tail_wolf_fluffy weapon=-|-|-|weapon_sword_arming|weapon_polearm_spear
+LOOK lizard 4 male,female green,dark_green,bright_green,pale_green,blue head:male=heads_lizard_male|heads_alien head:female=heads_lizard_female tail=tail_lizard shirt=-|torso_clothes_sleeveless|torso_clothes_tunic armor=-|torso_armour_leather legs=legs_pants|legs_shorts weapon=-|weapon_polearm_spear|weapon_sword_dagger
+LOOK undead 6 male,female zombie,zombie_green head=heads_zombie|heads_zombie|heads_skeleton|heads_frankenstein|heads_vampire hair=-|-|hair_messy1|hair_long|hair_bedhead shirt=torso_clothes_longsleeve|torso_clothes_tunic|torso_clothes_sleeveless|torso_clothes_longsleeve_formal extra=-|-|torso_bandages cape=-|-|cape_tattered legs=legs_pants|legs_pants2|legs_pantaloons feet=-|feet_boots_basic|feet_shoes_basic weapon=-|-|weapon_sword_arming|weapon_polearm_scythe
