@@ -8,7 +8,7 @@
 // The pointer is Windows' own, in the picture, so it looks and moves exactly as on your screen.
 // Upcast's own windows (the viewer and the panel) are covered on stream: a capture of the
 // screen that shows the stream would show itself again and again inside itself.
-Feed desk;
+Feed desk{L"screen"};
 float deskAimX=-1,deskAimY=-1,deskCamX=-1,deskCamY=-1;   // the view's center in screen pixels: where it's headed, where it is
 float deskMouseX=-1,deskMouseY=-1;                        // the mouse in screen pixels, -1 when it's on another screen
 ULONGLONG deskCamAt=0;

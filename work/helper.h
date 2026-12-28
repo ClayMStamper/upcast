@@ -119,6 +119,7 @@ struct NodeHelper{
                     process=pi.hProcess;input=inWrite;outbox.clear();outboxBytes=0;
                     inbox.push_back({L"started"});
                 }
+                logLine(L"helper %s started, process %lu",script.c_str(),pi.dwProcessId);
                 ResumeThread(pi.hThread);CloseHandle(pi.hThread);
                 // The writer: sends queued lines without holding the lock. It ends when the
                 // helper does (a write to a closed pipe fails) or when told to.
@@ -148,6 +149,8 @@ struct NodeHelper{
                     if(pending.size()>65536)pending.clear();
                 }
                 {std::lock_guard<std::mutex> hold(lock);process=nullptr;input=nullptr;outbox.clear();outboxBytes=0;inbox.push_back({L"stopped"});}
+                WaitForSingleObject(pi.hProcess,500);DWORD code=0;GetExitCodeProcess(pi.hProcess,&code);
+                logLine(L"helper %s ended, exit code %ld",script.c_str(),long(code));
                 TerminateProcess(pi.hProcess,0);WaitForSingleObject(pi.hProcess,2000);
                 writing=false;SetEvent(wake);
                 CancelSynchronousIo(writer.native_handle());   // a write stuck on a full pipe

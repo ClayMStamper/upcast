@@ -6,7 +6,7 @@
 // center-cropped to portrait. Shooters zoom in on the crosshair; strategy games less.
 // Zoom is a percentage of the full-height center slice, so it is the same framing at any
 // game resolution; a 4K game keeps enough pixels for a sharp 1080x1920 crop.
-Feed game;
+Feed game{L"game"};
 HWND gameWindow{};
 std::wstring gameTitle;
 std::wstring exeName(HWND h){

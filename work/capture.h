@@ -14,6 +14,9 @@ void init(){
     d.Width=W; d.Height=H; d.BufferCount=2; d.SampleDesc.Count=1;
     d.Format=DXGI_FORMAT_B8G8R8A8_UNORM;
     d.BufferUsage=DXGI_USAGE_RENDER_TARGET_OUTPUT; d.SwapEffect=DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL;
+    DXGI_ADAPTER_DESC card{};LARGE_INTEGER driver{};
+    adapter->GetDesc(&card);adapter->CheckInterfaceSupport(__uuidof(IDXGIDevice),&driver);
+    logLine(L"graphics: %s, driver %u.%u.%u.%u",card.Description,HIWORD(driver.HighPart),LOWORD(driver.HighPart),HIWORD(driver.LowPart),LOWORD(driver.LowPart));
     check_hresult(factory->CreateSwapChainForHwnd(gpu.get(),output,&d,nullptr,nullptr,chain.put()));
     factory->MakeWindowAssociation(output,DXGI_MWA_NO_ALT_ENTER);
     com_ptr<ID2D1Device> paint;
@@ -54,11 +57,13 @@ void target(){
     dc->SetTarget(dest.get());
 }
 struct Feed {
+const wchar_t* name=L"feed";   // for upcast.log
 HWND window{};
 int capacityX=0,capacityY=0,textureX=0,textureY=0,sw=0,sh=0;
 bool live=false;
 ULONGLONG opened=0;
 unsigned fresh=0;   // new frames taken (perf.txt reports them per second)
+unsigned frames=0;  // frames Windows has handed over since this capture started
 com_ptr<ID3D11Texture2D> sample, picture;
 com_ptr<ID2D1Bitmap1> bitmap;
 
@@ -67,11 +72,15 @@ GraphicsCaptureSession session{nullptr};
 Direct3D11CaptureFramePool pool{nullptr};
 HMONITOR screen{};   // a whole monitor (the Desktop scene) instead of a window
 void capture(HWND h){window=h;
+    flight::Stage at(L"starting a window capture");
+    logLine(L"%s capture: starting",name);
     auto interop=get_activation_factory<GraphicsCaptureItem,IGraphicsCaptureItemInterop>();
     check_hresult(interop->CreateForWindow(window,guid_of<GraphicsCaptureItem>(),put_abi(item)));
     start();
 }
 void captureScreen(HMONITOR m){screen=m;
+    flight::Stage at(L"starting a screen capture");
+    logLine(L"%s capture: starting",name);
     auto interop=get_activation_factory<GraphicsCaptureItem,IGraphicsCaptureItemInterop>();
     check_hresult(interop->CreateForMonitor(m,guid_of<GraphicsCaptureItem>(),put_abi(item)));
     start();
@@ -90,12 +99,17 @@ void start(){
     // don't line up with Upcast's own 60 fps clock and frames go missing. (Windows 11 24H2 and later.)
     try{session.MinUpdateInterval(std::chrono::milliseconds(4));}catch(...){}
     session.StartCapture();
-    opened=nowMs();
+    opened=nowMs();frames=0;
+    logLine(L"%s capture: started, %dx%d",name,sw,sh);
 }
 void unhook(){
+    flight::Stage at(L"stopping a capture");
+    bool was=session!=nullptr;
+    if(was)logLine(L"%s capture: stopping after %u frames",name,frames);
     if(session){try{session.Close();}catch(hresult_error const&){}session=nullptr;}
     if(pool){try{pool.Close();}catch(hresult_error const&){}pool=nullptr;}
     item=nullptr; bitmap=nullptr;picture=nullptr;sample=nullptr;live=false;window=nullptr;screen=nullptr;
+    if(was)logLine(L"%s capture: stopped",name);
 }
 void buffers(){
     bitmap=nullptr;picture=nullptr;sample=nullptr;
@@ -122,10 +136,10 @@ void buffers(){
     bool next(bool(*accept)(ID3D11Texture2D*)){
         auto frame=pool.TryGetNextFrame();
         if(!frame){
-            if(opened&&nowMs()-opened>2500)unhook();
+            if(opened&&nowMs()-opened>2500){logLine(L"%s capture: no picture in 2.5 s",name);unhook();}
             return live;
         }
-        opened=0;
+        opened=0;++frames;
         // Consume the newest of the two buffers, even when Chrome runs at 144 Hz.
         if(auto newer=pool.TryGetNextFrame()){frame.Close();frame=std::move(newer);}
         auto sz=frame.ContentSize();
@@ -151,4 +165,4 @@ void buffers(){
         return live;
     }
 };
-Feed web,editor;
+Feed web{L"browser"},editor{L"VS Code"};

@@ -71,6 +71,10 @@ The app uses window titles and crops. It does not inspect browser URLs, authenti
 
 The viewer saves layout preferences in %LOCALAPPDATA%\Upcast\layout.ini. It does not record or upload frames. The local Algro project and data are not included with the app.
 
+If Upcast or the PC freezes, %LOCALAPPDATA%\Upcast\upcast.log says what Upcast was doing (upcast.prev.log
+holds the older part): a line every 5 seconds with the graphics card's temperature and load, plus captures
+starting and stopping and errors. It holds no chat, names or window titles.
+
 Optional build in a Visual Studio 2022 x64 Developer Command Prompt with the Windows SDK
 rc /fo icon.res icon.rc
 cl /std:c++17 /utf-8 /EHsc /MT /O2 LeetCodePortrait.cpp icon.res gdi32.lib /link /SUBSYSTEM:WINDOWS

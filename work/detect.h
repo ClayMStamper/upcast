@@ -403,6 +403,7 @@ bool detectLayout(ID3D11Texture2D *frame){
     // Structy holds only on the same page: a new page must be recognized first.
     // Algro's dialogs blur the whole page; on the same problem its panels are still where they were.
     if(same&&(scene!=STRUCTY||fresh)){if(!lastLayout.failSince)lastLayout.failSince=now;if(now-lastLayout.failSince<8000||(scene==ALGRO&&fresh)){lastLayout.at=now;return true;}}
+    if(lastLayout.ok)logLine(L"layout lost: %s panes not found in a %dx%d page",names[scene],sw,sh);
     lastLayout.ok=false;sitePanes=false;
     return scene!=LC&&scene!=STRUCTY&&scene!=ALGRO;   // these refuse unknown layouts; CSES uses the fixed crop
 }

@@ -7,9 +7,11 @@
 //   compose.h      drawing scenes      music.h      Spotify card     helper.h    Node.js helper processes
 //   tiktok.h       TikTok chat         crowd.h      viewers          voice.h     text to speech
 //   requests.h     song requests       perf.h       timing probe     frame.h     frame loop
+//   flightlog.h    upcast.log: what happened before a crash or freeze
 //   panel*.h       the control panel
 // This file: the viewer window, global keys, the mouse-wheel hook and startup.
 #include "app.h"
+#include "flightlog.h"
 #include "drag.h"
 #include "pomodoro.h"
 #include "camera.h"
@@ -49,6 +51,8 @@ void requestBorderless(){
 // instead of closing the window (which would drop the source out of TikTok LIVE Studio).
 ULONGLONG recoverAt=0;
 void resetGraphics(){
+    flight::Stage at(L"rebuilding graphics");
+    logLine(L"rebuilding graphics");
     web.unhook();editor.unhook();game.unhook();desk.unhook();gameShrink=nullptr;gameSoften=nullptr;vs.scan=nullptr;vs.rows=0;
     webTitle.clear();remembered=nullptr;invalidSince=0;
     if(dc)dc->SetTarget(nullptr);
@@ -235,7 +239,10 @@ LRESULT CALLBACK proc(HWND w,UINT m,WPARAM k,LPARAM l){
             case VK_OEM_MINUS:case VK_SUBTRACT:scale(-1);break;
             }
             changed();return 0;
+        case WM_ENDSESSION:if(k)closeFlight(L"Windows is shutting down or signing out");return 0;
+        case WM_POWERBROADCAST:if(k==PBT_APMSUSPEND)logLine(L"PC going to sleep");if(k==PBT_APMRESUMEAUTOMATIC)logLine(L"PC woke up");break;
         case WM_TIMER:
+            if(k==1)flight::tickAt=nowMs();
             if(k==11){retryKey();return 0;}
             if(k==2){KillTimer(w,2);savePreferences();}
             else if(IsIconic(w))pomoTick();   // minimized: nothing to draw, but the focus timer keeps time
@@ -245,8 +252,10 @@ LRESULT CALLBACK proc(HWND w,UINT m,WPARAM k,LPARAM l){
                     recoverAt=0;resetGraphics();
                 }
                 double started=perfTickStart();
-                tick();
+                {flight::Stage at(L"frame");tick();}
                 perfTickEnd(started);
+                unsigned took=unsigned(perf_detail::perfClock()-started);
+                flight::ticks++;if(took>flight::slowest)flight::slowest=took;
             }
             return 0;
         case WM_PERFDUMP:perfDump();return 0;
@@ -275,15 +284,17 @@ LRESULT CALLBACK proc(HWND w,UINT m,WPARAM k,LPARAM l){
         // Clicking the hidden viewer on the taskbar (or Alt+Tab) brings up the panel and its preview.
         // Not when the panel itself passes focus here by being minimized, or it would pop straight back.
         case WM_ACTIVATE:if(viewerHidden&&LOWORD(k)!=WA_INACTIVE&&(HWND)l!=controls)openPanel();break;
-        case WM_DISPLAYCHANGE:if(viewerHidden)parkViewer();break;
+        case WM_DISPLAYCHANGE:logLine(L"screens changed, now %ux%u",LOWORD(l),HIWORD(l));if(viewerHidden)parkViewer();break;
         case WM_DESTROY:pomoIconRemove();savePreferences();monitorOpen=false;refreshMonitor();if(controls)DestroyWindow(controls);PostQuitMessage(0);return 0;
         }
-    }catch(hresult_error const&){
+    }catch(hresult_error const& e){
+        logFailure(L"drawing or window handling",e.code(),gpu?gpu->GetDeviceRemovedReason():S_OK);
         // Keep the window (and Studio's source) alive. Studio keeps showing the
         // last presented frame while the GPU objects are rebuilt.
         recoverAt=nowMs()+1000;
         return 0;
     }catch(...){
+        logFailure(L"unexpected exception",E_FAIL,gpu?gpu->GetDeviceRemovedReason():S_OK);
         recoverAt=nowMs()+1000;
         return 0;
     }
@@ -298,6 +309,7 @@ int WINAPI wWinMain(HINSTANCE h,HINSTANCE,PWSTR,int){
         }
         requestBorderless();
         loadPreferences();
+        if(!prefs.empty())startFlight(prefs.substr(0,prefs.find_last_of(L'\\')));
         chrome=findBrowser(-1);
         if(chrome)selectScene(kind(chrome),true);
         WNDCLASSW wc{};
@@ -354,6 +366,7 @@ int WINAPI wWinMain(HINSTANCE h,HINSTANCE,PWSTR,int){
             if(!timer)SetTimer(output,1,UINT(1000/rate),nullptr);
         };
         arm();
+        flight::stage=L"between frames";
         MSG msg{};
         while(msg.message!=WM_QUIT){
             DWORD result=MsgWaitForMultipleObjectsEx(timer?1:0,&timer,INFINITE,QS_ALLINPUT,MWMO_INPUTAVAILABLE);
@@ -371,8 +384,9 @@ int WINAPI wWinMain(HINSTANCE h,HINSTANCE,PWSTR,int){
             }
         }
         if(timer)CloseHandle(timer);
-        web.unhook();editor.unhook();return 0;
+        web.unhook();editor.unhook();closeFlight(L"normally");return 0;
     }catch(hresult_error const& e){
+        logLine(L"ERROR  could not start: 0x%08X %s",unsigned(e.code()),e.message().c_str());
         MessageBoxW(nullptr,e.message().c_str(),title,MB_OK|MB_ICONERROR);return 2;
     }
 }

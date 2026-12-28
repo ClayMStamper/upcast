@@ -117,6 +117,7 @@ void selectScene(int next,bool follow){
     automatic=follow;
     if(next>=0&&next<sceneCount&&!listed(next))next=firstListed();
     if(next>=0&&next<sceneCount&&next!=scene){
+        logLine(L"scene: %s",names[next]);
         ratios[scene]=split;scene=next;split=ratios[scene];pan=codePan=0;focusCode=false;resizeTools();
     }
     dirty=true;updatePanel();

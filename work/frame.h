@@ -86,7 +86,7 @@ void paint(std::wstring msg=L""){
     drawCrowd();
     drawRequestToaster();
     check_hresult(dc->EndDraw());
-    check_hresult(chain->Present(1,0));
+    {flight::Stage at(L"presenting the frame");check_hresult(chain->Present(1,0));}
     perfPaintEnd(painting);
 }
 void halt(){
@@ -101,6 +101,8 @@ void tick(){
     crowdTick();
     voiceTick();
     requestsTick();
+    static bool wasPaused=false;
+    if(paused!=wasPaused){wasPaused=paused;logLine(paused?L"break screen on":L"break screen off");}
     if(paused){
         halt();game.unhook();desk.unhook();
         if(!breakSince)breakSince=now;
@@ -175,20 +177,36 @@ void tick(){
     }
     // Give Chrome time to replace the previous tab surface before starting a fresh session.
     if(now-changedAt<130)return;
+    // A capture that keeps failing is retried less and less often (0.5 s up to 8 s), not 7 times a second.
+    static ULONGLONG retryAt=0;static unsigned failures=0;
+    if(now<retryAt)return;
     bool ready=false;
-    try{ready=web.take(chrome,framed(scene)?nullptr:detectLayout);}
-    catch(hresult_error const&){
-        web.unhook();editor.unhook();changedAt=now;paint(L"Reconnecting");return;
+    try{flight::Stage at(L"reading the browser");ready=web.take(chrome,framed(scene)?nullptr:detectLayout);}
+    catch(hresult_error const& e){
+        web.unhook();editor.unhook();changedAt=now;paint(L"Reconnecting");
+        retryAt=now+std::min(8000u,500u<<std::min(failures++,4u));
+        logFailure(L"browser capture",e.code(),gpu->GetDeviceRemovedReason());
+        return;
     }
+    // Windows drops new frames while earlier ones wait to be read, so when no more arrive the frame
+    // that was refused can be an old one. A new capture hands over the page as it is now. Only while
+    // frames have stopped, spaced out up to 16 s apart.
+    static ULONGLONG lostAt=0,againAt=0,againGap=0;static unsigned agains=0,seen=0;
     if(!ready){
-        if(!invalidSince)invalidSince=now;
+        if(!invalidSince){invalidSince=now;lostAt=0;againGap=2000;againAt=now+againGap;seen=web.frames;}
         if(now-invalidSince>500){
+            if(!lostAt){lostAt=now;agains=0;logLine(L"Loading: %s page can't be read (%dx%d, %u frames from this capture)",names[scene],web.sw,web.sh,web.frames);}
             if(editor.window)editor.unhook();
             setShowing(true);paint(L"Loading");
         }
+        if(now>=againAt){
+            if(web.frames==seen){web.unhook();agains++;againGap=std::min<ULONGLONG>(againGap*2,16000);}
+            seen=web.frames;againAt=now+againGap;
+        }
         return;
     }
-    invalidSince=0;setShowing(true);
+    if(lostAt&&invalidSince)logLine(L"page back after %llu ms and %u new captures",now-lostAt,agains);
+    lostAt=0;failures=0;invalidSince=0;setShowing(true);
     bool bound=coding(scene)&&allowedEditor();
     static bool lastBinding=false;
     if(bound!=lastBinding){lastBinding=bound;updatePanel();dirty=true;}
