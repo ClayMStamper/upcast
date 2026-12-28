@@ -23,7 +23,7 @@ bool panesClassic(const Pixels& px,int limit){
             while(x<sw&&!px.gray(x,row))++x;
             int l=x;
             while(x<sw&&px.gray(x,row))++x;
-            if(x-l>sw*0.28)runs[n++]={l,x};
+            if(x-l>sw*0.22)runs[n++]={l,x};
         }
         if(n!=2||runs[0].l>sw*.06||runs[1].r<sw*.94||runs[1].l-runs[0].r>sw*.05)continue;
         if(px.gray(sw*4/5,y-8)||px.gray(sw*39/100,y-8))continue;
@@ -44,7 +44,7 @@ bool panesTolerant(const Pixels& px,int limit){
             while(x<sw&&px.dark(x,row))++x;
             int l=x;
             while(x<sw&&!(px.dark(x,row)&&x+2<sw&&px.dark(x+1,row)&&px.dark(x+2,row)))++x;
-            if(x-l>sw*0.28){if(n<3)segs[n]={l,x};n++;}
+            if(x-l>sw*0.22){if(n<3)segs[n]={l,x};n++;}
         }
         if(n!=2)continue;
         auto [l0,r0]=segs[0];auto [l1,r1]=segs[1];
@@ -57,6 +57,14 @@ bool panesTolerant(const Pixels& px,int limit){
     }
     return false;
 }
+// Where the page ends on this row: a scrollbar for the whole page makes it narrower (LeetCode's
+// falling snow brings one and takes it away). Reading from the right, it's where the background
+// starts again; with no background that close, the full width.
+int pageEnd(const Pixels& px,int y,const unsigned char* bg){
+    int least=px.w-std::max(40,px.w/40),x=px.w-1;
+    while(x>least&&px.dist(x,y,bg)>6)--x;
+    return x>least?x+1:px.w;
+}
 // Any theme: two side-by-side panels on a page background, found by the thin
 // background-colored gap between them rather than by a particular header color.
 bool panesByGap(const Pixels& px,int limit){
@@ -68,14 +76,15 @@ bool panesByGap(const Pixels& px,int limit){
         int y=int(limit*f);
         unsigned char m[3];memcpy(m,px.at(std::max(1,sw/400),y),3);
         // Background must be at both edges.
-        if(!isBg(sw-1-std::max(1,sw/400),y,m))continue;
+        int end=pageEnd(px,y,m);
+        if(!isBg(end-1-std::max(1,sw/400),y,m))continue;
         // Split the row into non-background segments; background runs under 3 px count as panel.
         struct Seg{int l,r;};Seg seg[8];int n=0;int x=0;
-        while(x<sw&&n<8){
-            while(x<sw&&isBg(x,y,m))++x;
+        while(x<end&&n<8){
+            while(x<end&&isBg(x,y,m))++x;
             int l=x;
-            while(x<sw){
-                if(isBg(x,y,m)){int k=x;while(k<sw&&isBg(k,y,m))++k;if(k-x>=3||k==sw)break;x=k;}
+            while(x<end){
+                if(isBg(x,y,m)){int k=x;while(k<end&&isBg(k,y,m))++k;if(k-x>=3||k==end)break;x=k;}
                 else ++x;
             }
             if(x-l>sw/100)seg[n++]={l,x};   // ignore slivers such as the window edge
