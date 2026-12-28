@@ -191,6 +191,34 @@ for name, layers in sorted(items.items()):
             if variants: needed.update(f'{d}{a}/{v}.png' for v in variants)
             else: needed.add(f'{d}{a}.png')
 lines += look_lines
+# Words in chat that pick a look, or a look with one head (see picks.h).
+lines += ['WORDS ' + w for w in '''\
+casual casual human villager peasant
+knight knight paladin crusader
+barbarian barbarian viking berserker
+ranger ranger archer hunter
+wizard wizard mage witch sorcerer sorceress warlock
+pirate pirate buccaneer captain
+royal royal king queen prince princess
+orc orc ogre
+orc:heads_goblin goblin
+orc:heads_troll troll
+beast beast furry
+beast:heads_wolf wolf wolves werewolf
+beast:heads_minotaur minotaur
+beast:heads_boarman boar
+beast:heads_rabbit rabbit bunny
+beast:heads_mouse mouse
+beast:heads_rat rat
+beast:heads_sheep sheep
+beast:heads_pig pig
+lizard lizard reptile dragonborn
+lizard:heads_alien alien
+undead undead
+undead:heads_zombie zombie
+undead:heads_skeleton skeleton
+undead:heads_vampire vampire
+undead:heads_frankenstein frankenstein'''.splitlines()]
 open('avatars/manifest.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
 open('lpc-needed2.txt', 'w', encoding='utf-8').write('\n'.join(sorted(needed)) + '\n')
 open('avatars/CREDITS.txt', 'w', encoding='utf-8').write(

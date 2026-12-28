@@ -82,6 +82,9 @@ void loadArtManifest(){
                 k.slots.push_back(slot);
             }
             lookKinds.push_back(k);
+            picks::words.push_back({k.name,k.name});
+        }else if(p.size()>=3&&p[0]==L"WORDS"){
+            for(size_t i=2;i<p.size();i++)picks::words.push_back({p[i],p[1]});
         }
     }
     if(itemLayers[L"body"].empty()||palettes[L"body"].empty()||lookKinds.empty())artMissing=true;
@@ -117,20 +120,40 @@ const Palette* paletteNamed(const std::wstring& mat,const std::wstring& name){
     for(auto& p:palettes[mat])if(p.name==name)return &p;
     return nullptr;
 }
-// The archetype (knight, orc...) a username gets, by weight.
-const LookKind* lookKindOf(const std::wstring& id){
+// Whether a head option is the one asked for: "heads_wolf" is heads_wolf_male and _female.
+bool headMatches(const std::wstring& option,const std::wstring& head){return option==head||option.rfind(head+L"_",0)==0;}
+// The archetype (knight, orc...) a username gets: the one they asked for in chat (with its
+// head, if they named one), else by weight.
+const LookKind* lookKindOf(const std::wstring& id,std::wstring* head=nullptr){
+    std::wstring style=chosenStyle(id);
+    if(!style.empty()){
+        auto colon=style.find(L':');std::wstring name=style.substr(0,colon);
+        for(auto& k:lookKinds)if(k.name==name){if(head&&colon!=std::wstring::npos)*head=style.substr(colon+1);return &k;}
+    }
     int total=0;for(auto& k:lookKinds)total+=k.weight;
     int pickAt=int(nameHash(id,L"look")%std::max(1,total));
     const LookKind* kind=&lookKinds[0];
     for(auto& k:lookKinds){if(pickAt<k.weight){kind=&k;break;}pickAt-=k.weight;}
     return kind;
 }
+// The body for a username: by name, unless the head they asked for only comes on the other one.
+std::wstring sexOf(const LookKind& kind,const std::wstring& id,const std::wstring& head){
+    std::wstring sex=kind.sexes[nameHash(id,L"sex")%kind.sexes.size()];
+    if(head.empty())return sex;
+    auto has=[&](const std::wstring& body){
+        for(auto& s:kind.slots)if(s.key.substr(0,s.key.find(L':'))==L"head"&&(s.sex.empty()||s.sex==body))
+            for(auto& o:s.options)if(headMatches(o,head))return true;
+        return false;
+    };
+    if(!has(sex))for(auto& other:kind.sexes)if(has(other))return other;
+    return sex;
+}
 // Look name and body for a username, without building the art (the voice uses this).
 void lookOf(const std::wstring& id,std::wstring& kind,std::wstring& sex){
     loadArtManifest();
     if(artMissing||lookKinds.empty()){kind=L"casual";sex=nameHash(id,L"sex")%2?L"female":L"male";return;}
-    const LookKind* k=lookKindOf(id);
-    kind=k->name;sex=k->sexes[nameHash(id,L"sex")%k->sexes.size()];
+    std::wstring head;const LookKind* k=lookKindOf(id,&head);
+    kind=k->name;sex=sexOf(*k,id,head);
 }
 // Builds a premultiplied 576x1088 atlas of every animation for this username.
 // cannot: animations some worn layer lacks (the character avoids those poses).
@@ -139,8 +162,8 @@ std::vector<uint32_t> buildLook(const std::wstring& id,unsigned& cannot){
     loadArtManifest();
     trimSheets();
     if(artMissing)return out;
-    const LookKind* kind=lookKindOf(id);
-    std::wstring sex=kind->sexes[nameHash(id,L"sex")%kind->sexes.size()];
+    std::wstring head;const LookKind* kind=lookKindOf(id,&head);
+    std::wstring sex=sexOf(*kind,id,head);
     const Palette* skin=paletteNamed(L"body",kind->skins[nameHash(id,L"skin")%kind->skins.size()]);
     if(!skin&&!palettes[L"body"].empty())skin=&palettes[L"body"][0];
     auto pickFrom=[&](const wchar_t* mat,const std::wstring& salt)->const Palette*{
@@ -163,6 +186,8 @@ std::vector<uint32_t> buildLook(const std::wstring& id,unsigned& cannot){
                 u.to=pickFrom(L"cloth",slot+L"color");
                 if(slot==L"shirt"&&u.to&&(u.to->name==L"tan"||u.to->name==L"leather"))u.to=pickFrom(L"cloth",L"shirt2");
             }else if(l.material==L"wood")u.to=pickFrom(L"wood",slot+L"wood");
+            // The art list calls the skull "cloth", so it takes a random shirt color: a skeleton asked for stays bone.
+            if(!head.empty()&&item==L"heads_skeleton")u.to=nullptr;
             if(!l.variants.empty())u.variant=l.variants[nameHash(id,(slot+L"var").c_str())%l.variants.size()];
             use.push_back(u);
         }
@@ -176,7 +201,10 @@ std::vector<uint32_t> buildLook(const std::wstring& id,unsigned& cannot){
         if(!s.sex.empty()||!chosen.count(base))chosen[base]=&s;
     }
     for(auto& [base,s]:chosen){
-        auto& o=s->options[nameHash(id,base.c_str())%s->options.size()];
+        std::vector<std::wstring> asked;
+        if(base==L"head"&&!head.empty())for(auto& option:s->options)if(headMatches(option,head))asked.push_back(option);
+        auto& from=asked.empty()?s->options:asked;
+        auto& o=from[nameHash(id,base.c_str())%from.size()];
         if(o!=L"-")add(o,base);
     }
     std::stable_sort(use.begin(),use.end(),[](const Use& a,const Use& b){return a.layer->z<b.layer->z;});
@@ -251,7 +279,7 @@ enum Act{ActNone,ActWave,ActDance,ActSit,ActCheer,ActAir,ActFlip,ActFight,ActFou
 // appears once their character is ready (usually within a frame or two).
 void requestsLookReady(const std::wstring& id,const std::vector<uint32_t>& px);   // requests.h
 namespace look_detail{
-    struct Done{std::wstring id;std::vector<uint32_t> px;unsigned cannot=0;};
+    struct Done{std::wstring id;std::vector<uint32_t> px;unsigned cannot=0;std::wstring style;};
     std::mutex lock;std::deque<std::wstring> jobs;std::set<std::wstring> queued;
     std::vector<Done> done;HANDLE wake=nullptr;
 }
@@ -268,9 +296,10 @@ void requestLook(const std::wstring& id){
                 WaitForSingleObject(wake,INFINITE);
                 for(;;){
                     std::wstring next;
-                    {std::lock_guard<std::mutex> h(lock);if(jobs.empty())break;next=jobs.front();jobs.pop_front();}
-                    Done d{next};d.px=buildLook(next,d.cannot);
-                    std::lock_guard<std::mutex> h(lock);queued.erase(next);if(done.size()<64)done.push_back(std::move(d));
+                    // No longer "queued" once started: a new choice made meanwhile gets its own build.
+                    {std::lock_guard<std::mutex> h(lock);if(jobs.empty())break;next=jobs.front();jobs.pop_front();queued.erase(next);}
+                    Done d{next};d.style=chosenStyle(next);d.px=buildLook(next,d.cannot);
+                    std::lock_guard<std::mutex> h(lock);if(done.size()<64)done.push_back(std::move(d));
                 }
             }
         }).detach();
@@ -296,6 +325,7 @@ struct Walker{
     int gifted=0;ULONGLONG glowUntil=0;   // diamonds sent this visit; gold glow after a gift
     uint32_t seed=0;
     unsigned cannot=0;   // poses this outfit has no art for (see buildLook)
+    std::wstring worn;   // the chosen style their art was drawn with
     ULONGLONG talkUntil=0;   // speaking a text-to-speech line
     ULONGLONG nextClimb=0;   // no second climb attempt right away
     int onKey=-1;float onLeft=0,onRight=0,onTop=0;   // the surface they stand on, as it was last frame
@@ -551,7 +581,11 @@ void testCommand(){
 // Called from tick(): take events from the helper and keep frames coming while anyone moves.
 void crowdTick(){
     for(auto& d:takeLooks()){
-        for(auto& w:crowd)if(w.id==d.id&&w.look.empty()){w.look=d.px;w.cannot=d.cannot;w.picture=nullptr;}
+        if(d.style!=chosenStyle(d.id))continue;   // they chose again while this was being drawn
+        for(auto& w:crowd)if(w.id==d.id&&(w.look.empty()||w.worn!=d.style)){   // the old look stays until the new one is ready
+            w.look=d.px;w.cannot=d.cannot;w.worn=d.style;w.picture=nullptr;
+            if(w.act==ActSit&&(w.cannot&(1u<<ASit)))w.act=ActNone;
+        }
         requestsLookReady(d.id,d.px);
     }
     std::vector<LiveEvent> events;
@@ -561,6 +595,9 @@ void crowdTick(){
         if(e.kind==0){panelNeeds=true;continue;}
         std::wstring asked;   // a song request ("!request ..."): not read aloud, shown as a note in the bubble
         bool request=requestsHear(e,asked);
+        // "knight" in a message makes them a knight, before it's read aloud (the voice follows the look).
+        bool swapped=false;
+        if(e.kind==2&&!request){loadArtManifest();swapped=choose(e.id,styleAsked(e.text));}
         if(!request)voiceHear(e);
         if(!viewersOn)continue;
         if(e.kind==2&&request){dropViewer(e.id,e.name,asked,false);continue;}
@@ -569,6 +606,10 @@ void crowdTick(){
             std::wstring arg,cmd=commandOf(e.text,arg);
             if(cmd.empty())dropViewer(e.id,e.name,voiceShown(e.text),false);
             else{dropViewer(e.id,e.name,L"",false,false);if(Walker* w=findWalker(e.id))startAct(*w,cmd,arg);}
+            if(swapped)if(Walker* w=findWalker(e.id)){
+                requestLook(e.id);
+                if(!w->look.empty())sparks(w->x,w->y-32*crowdScale(),18,0x5ef5e8);
+            }
         }
         else if(e.kind==3)giftFrom(e.id,e.name,e.amount,e.count,e.text);
         else if(e.kind==4)likesFrom(e.id,e.amount);

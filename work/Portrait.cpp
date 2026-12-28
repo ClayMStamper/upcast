@@ -6,6 +6,7 @@
 //   drag.h         moving the windows
 //   compose.h      drawing scenes      music.h      Spotify card     helper.h    Node.js helper processes
 //   tiktok.h       TikTok chat         crowd.h      viewers          voice.h     text to speech
+//   picks.h        avatars viewers choose in chat
 //   requests.h     song requests       perf.h       timing probe     frame.h     frame loop
 //   flightlog.h    upcast.log: what happened before a crash or freeze
 //   panel*.h       the control panel
@@ -25,6 +26,7 @@
 #include "music.h"
 #include "helper.h"
 #include "tiktok.h"
+#include "picks.h"
 #include "crowd.h"
 #include "voice.h"
 #include "requests.h"
@@ -343,6 +345,7 @@ int WINAPI wWinMain(HINSTANCE h,HINSTANCE,PWSTR,int){
         startWheelHook();
         startMusicWatcher();
         tiktokStart();
+        if(!prefs.empty())loadPicks(prefs.substr(0,prefs.find_last_of(L'\\')));
         loadVoiceBlocked();
         startVoiceWatcher();
         requestsStart();

@@ -144,6 +144,9 @@ Viewers (Viewers page)
   - Everyone gets a look from their username: casual, knight, barbarian, ranger, wizard, pirate,
     royal, orc, beast-folk, lizard or undead, with matching helmets, armor, weapons and shields.
   - Chat commands move your character: !jump  !dance  !wave  !sit  !flip  !cheer  !fight @name
+  - Viewers pick their own character by naming it in any message: knight, wizard, pirate, orc, goblin, wolf,
+    zombie and more (the WORDS lines in avatars\manifest.txt). The last one named wins and is remembered
+    on later streams; "casual" goes back to everyday clothes.
     (!fight alone picks someone on screen; one of them gets knocked out).
   - Gifts: the sender gets a gold glow and a gold name, a crown from 5 coins (blue gem from 100),
     and coins pop out. Bigger gifts rain coins; 100+ adds confetti and everyone cheers; 1000+
