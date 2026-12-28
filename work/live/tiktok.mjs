@@ -8,7 +8,9 @@
 //   like    <uniqueId>  <nickname>  <likes in this batch>
 //   follow  <uniqueId>  <nickname>
 // Uses the unofficial tiktok-live-connector (reads the public live chat; no login).
+// The room comes from TikTok LIVE Studio's logs when it's this user's, else from their name.
 import { TikTokLiveConnection, WebcastEvent, ControlEvent } from 'tiktok-live-connector';
+import { recentRoomIds, ownRoom } from './live-studio.mjs';
 
 const user = String(process.argv[2] || '').replace(/^@/, '').trim();
 const clean = s => String(s ?? '').replace(/[\t\r\n\u2028\u2029]+/g, ' ').trim().slice(0, 300);
@@ -27,8 +29,26 @@ if (!user) { out('status', 'error', 'no username'); process.exit(1); }
 // displayId is the @handle; id is the numeric account id (stable fallback).
 const who = u => { const id = u?.uniqueId || u?.displayId || String(u?.id ?? u?.userId ?? ''); return [id, u?.nickname || id]; };
 
+// Who owns a room and whether it has finished, asked by room ID.
+async function lookUp(id) {
+    const info = await new TikTokLiveConnection(user).fetchRoomInfo(id);
+    const data = info?.data ?? info;
+    return { owner: String(data?.owner?.display_id || ''), ended: data?.status === 4 };
+}
+const known = new Map();
+
+// Waits `ms`, or less when LIVE Studio starts naming a room it didn't before.
+async function pause(ms, ids) {
+    for (const end = Date.now() + ms; Date.now() < end;) {
+        await sleep(Math.min(5000, end - Date.now()));
+        if (recentRoomIds().some(id => !ids.includes(id))) return;
+    }
+}
+
 for (;;) {
     out('status', 'connecting', '@' + user);
+    const ids = recentRoomIds();
+    const room = await ownRoom(user, ids, lookUp, known);
     const conn = new TikTokLiveConnection(user, { processInitialData: false });
     let finish;
     const ended = new Promise(r => (finish = r));
@@ -49,15 +69,21 @@ for (;;) {
     conn.on(ControlEvent.ERROR, () => {});
     let wait = 30000;
     try {
-        await conn.connect();
+        await conn.connect(room?.live ? room.id : undefined);   // no ID: look the name up (a LIVE from a phone)
         out('status', 'live', '@' + user);
         out('status', 'offline', await ended);
         wait = 5000;
     } catch (e) {
         const name = e?.constructor?.name || e?.name || '';
-        if (/Offline/i.test(name) || /offline|not.*live/i.test(e?.message || '')) out('status', 'offline', 'not live');
-        else out('status', 'error', e?.message || name || 'connect failed');
+        const message = e?.message || '';
+        // A failed lookup carries every source's error text, so don't guess "not live" from its wording.
+        // The panel shows the first 40 characters of an error.
+        if (room && !room.live) out('status', 'offline', 'not live');   // the account exists: a room here is theirs
+        else if (/user_not_found/.test(message)) out('status', 'error', "TikTok can't find that name (check @)");
+        else if (/Offline/i.test(name)) out('status', 'offline', 'not live');
+        else if (/CompositeError/.test(name)) out('status', 'error', 'TikTok lookup failed, retrying');
+        else out('status', 'error', message || name || 'connect failed');
     }
     try { conn.disconnect(); } catch {}
-    await sleep(wait);
+    await pause(wait, ids);
 }

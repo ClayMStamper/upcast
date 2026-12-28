@@ -19,7 +19,7 @@ Copy-Item "$work\Upcast.exe","$work\brand\upcast.ico" $core
 Copy-Item $guide $core
 Copy-Item "$app\avatars" "$core\avatars" -Recurse
 Copy-Item (Get-Command node).Source "$core\live\node.exe"
-Copy-Item "$work\live\tiktok.mjs","$work\live\package.json" "$core\live"
+Copy-Item "$work\live\tiktok.mjs","$work\live\live-studio.mjs","$work\live\package.json" "$core\live"
 # Song requests: the Spotify helper, its modules and the Spicetify extension (tests stay out).
 Copy-Item "$work\live\spotify.mjs","$work\live\spotify-api.mjs","$work\live\requests-core.mjs","$work\live\spicetify-bridge.mjs","$work\live\spicetify-install.mjs","$work\live\spicetify-extension.js" "$core\live"
 Copy-Item "$work\live\tts.mjs","$work\live\voice-pick.mjs","$work\live\voice-files.mjs" "$voice\live"

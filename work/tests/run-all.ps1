@@ -20,6 +20,7 @@ try {
     Run 'build: helper and input checks' { cmd /c work\tests\helpercheck.cmd | Out-Null }
     Run 'helper link, voices, chat fuzzing (helpercheck)' { Push-Location work; & .\helpercheck.exe; Pop-Location }
     Push-Location work\live
+    Run 'your room from LIVE Studio' { node tests\live-studio-test.mjs }
     Run 'request rules' { node requests-test.mjs }
     Run 'request edge cases' { node tests\requests-edge-test.mjs }
     Run 'Spotify API (fake Spotify)' { node tests\spotify-api-test.mjs }

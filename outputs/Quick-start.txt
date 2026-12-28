@@ -206,6 +206,8 @@ Be right back (Live controls on the Stream page, or Ctrl+Alt+P)
   smaller, 60-200%. Viewer names and the Spotify card have their own sizes.
   - Needs Node.js. Chat comes through the unofficial tiktok-live-connector library, which reads your
     public LIVE chat without a login. If TikTok changes things it can stop working until it's updated.
+  - With TikTok LIVE Studio on this PC, Upcast takes your room number from Studio's logs, so chat connects even when
+    TikTok can't find your username (this happens after a rename). Type your current username as usual.
   - Character art: Liberated Pixel Cup (LPC) artists, CC-BY-SA 3.0 / GPL 3.0. Credits are in
     avatars\CREDITS.txt.
 
