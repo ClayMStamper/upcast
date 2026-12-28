@@ -95,7 +95,7 @@ void resizeTools(){
     measurePanel();
     if(controls&&GetCapture()==controls)ReleaseCapture();
     dragZoom=false;sliding=false;
-    if(!controls)return;
+    if(!controls||IsIconic(controls))return;   // a minimized panel is resized when it comes back
     RECT r{};GetWindowRect(controls,&r);
     MONITORINFO mi{sizeof(mi)};GetMonitorInfoW(MonitorFromWindow(controls,MONITOR_DEFAULTTONEAREST),&mi);
     auto a=mi.rcWork;

@@ -19,7 +19,11 @@ void moveSplit(float x){
     split=std::clamp((int)round((x-uiL-4)*100/(uiW-8)),20,80);
     focusCode=false;changed();
 }
+// Putting the panel away minimizes it, so it stays in Upcast's taskbar previews and can be
+// found again. Only an active panel hands focus on; otherwise focus stays where it is.
+void putPanelAway(){ShowWindow(controls,GetForegroundWindow()==controls?SW_MINIMIZE:SW_SHOWMINNOACTIVE);}
 LRESULT CALLBACK panelProc(HWND w,UINT m,WPARAM k,LPARAM l){
+    static bool wasMinimized=false;
     if(dragMessage(w,m,k))return 0;
     float x=GET_X_LPARAM(l)/ui,y=GET_Y_LPARAM(l)/ui;
     int id=hit(x,y);
@@ -32,6 +36,10 @@ LRESULT CALLBACK panelProc(HWND w,UINT m,WPARAM k,LPARAM l){
         return 0;
     }
     case WM_CLOSE:askClose(true);return 0;
+    case WM_SIZE:   // back from the taskbar: the page may have changed height while it was down
+        if(k==SIZE_MINIMIZED)wasMinimized=true;
+        else if(wasMinimized){wasMinimized=false;resizeTools();updatePanel();}
+        return 0;
     case WM_MOUSEWHEEL:
         if(coding(scene)&&(GET_KEYSTATE_WPARAM(k)&MK_CONTROL))SendMessageW(output,m,k,l);
         return 0;
@@ -45,7 +53,7 @@ LRESULT CALLBACK panelProc(HWND w,UINT m,WPARAM k,LPARAM l){
             int order[]={0,7,1,4,2,5,6,3},i=0;while(order[i]!=panelTab)i++;
             panelTab=order[(i+(GetKeyState(VK_SHIFT)<0?7:1))%8];resizeTools();changed();
         }
-        else if(k==VK_ESCAPE||k=='S')ShowWindow(w,SW_HIDE);
+        else if(k==VK_ESCAPE||k=='S')putPanelAway();
         else if(k==VK_LEFT||k==VK_UP||k==VK_DOWN||k==VK_RIGHT){
             focusCode=false;split=std::clamp(split+(k==VK_LEFT||k==VK_UP?-1:1),20,80);changed();
         }else if(k=='F'||k=='R'||k=='M'||k=='P'||k==VK_SPACE)SendMessageW(output,m,k,l);
@@ -268,6 +276,7 @@ LRESULT CALLBACK panelProc(HWND w,UINT m,WPARAM k,LPARAM l){
     return DefWindowProcW(w,m,k,l);
 }
 void openPanel(){
+    if(controls&&IsIconic(controls))ShowWindow(controls,SW_SHOWNOACTIVATE);
     RECT r{};GetWindowRect(output,&r);
     if(viewerHidden)r=shownRect;
     HMONITOR mon=MonitorFromRect(&r,MONITOR_DEFAULTTONEAREST);
@@ -283,7 +292,9 @@ void openPanel(){
         WNDCLASSW wc{};wc.hInstance=GetModuleHandleW(nullptr);wc.hCursor=LoadCursor(nullptr,IDC_ARROW);
         wc.hIcon=LoadIconW(wc.hInstance,MAKEINTRESOURCEW(1));wc.lpszClassName=L"LCLayoutControls";
         wc.lpfnWndProc=panelProc;wc.style=CS_DROPSHADOW|CS_DBLCLKS;RegisterClassW(&wc);
-        controls=CreateWindowExW(WS_EX_TOOLWINDOW,wc.lpszClassName,L"Upcast controls",WS_POPUP,
+        // Its own top-level window, so a capture of the viewer never includes it, and an app window,
+        // so the taskbar lists it beside the viewer.
+        controls=CreateWindowExW(WS_EX_APPWINDOW,wc.lpszClassName,L"Upcast controls",WS_POPUP|WS_MINIMIZEBOX|WS_SYSMENU,
             x,y,width,height,nullptr,nullptr,wc.hInstance,nullptr);
         int corners=2;DwmSetWindowAttribute(controls,33,&corners,sizeof(corners));
     }

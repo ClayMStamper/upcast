@@ -69,7 +69,7 @@ void askClose(bool ask){
     if(closeAsk==ask)return;
     closeAsk=ask;
     if(ask){
-        if(!controls||!IsWindowVisible(controls))openPanel();
+        if(!controls||!IsWindowVisible(controls)||IsIconic(controls))openPanel();
         SetForegroundWindow(controls);SetFocus(controls);
     }
     refreshMonitor();updatePanel();
@@ -145,7 +145,7 @@ void setViewerHidden(bool hide){
 void togglePanel(){
     if(controls&&IsWindowVisible(controls)&&GetForegroundWindow()==output&&
         !IsIconic(controls)&&WindowFromPoint([](){RECT r{};GetWindowRect(controls,&r);return POINT{r.left+35,r.top+35};}())==controls)
-        ShowWindow(controls,SW_HIDE);
+        putPanelAway();
     else {openPanel();SetForegroundWindow(controls);}
 }
 
@@ -273,7 +273,8 @@ LRESULT CALLBACK proc(HWND w,UINT m,WPARAM k,LPARAM l){
             }
             return 0;
         // Clicking the hidden viewer on the taskbar (or Alt+Tab) brings up the panel and its preview.
-        case WM_ACTIVATE:if(viewerHidden&&LOWORD(k)!=WA_INACTIVE)openPanel();break;
+        // Not when the panel itself passes focus here by being minimized, or it would pop straight back.
+        case WM_ACTIVATE:if(viewerHidden&&LOWORD(k)!=WA_INACTIVE&&(HWND)l!=controls)openPanel();break;
         case WM_DISPLAYCHANGE:if(viewerHidden)parkViewer();break;
         case WM_DESTROY:pomoIconRemove();savePreferences();monitorOpen=false;refreshMonitor();if(controls)DestroyWindow(controls);PostQuitMessage(0);return 0;
         }

@@ -233,7 +233,7 @@ void resizeOutput(int requested){
     target();dirty=true;refreshMonitor();
 }
 void scale(int dir){resizeOutput(std::clamp(W/9+dir*5,35,120));}
-// A separate top-level tool window keeps controls out of a window-only capture.
+// A separate top-level window keeps controls out of a window-only capture.
 int panelW=panelBase,panelH=748;
 constexpr int musicRow=39;   // height of the Spotify row at the bottom  // height of the Chrome tabs row
 constexpr int viewersRow=106; // viewers On/Off, username + test drop, status line

@@ -2,7 +2,7 @@ Upcast  /  Four scenes
 
 Keep one Window capture source in TikTok LIVE Studio for Upcast. Fit it to your vertical canvas. Hide any whole-screen source underneath it so another window cannot appear if this app closes. If two pointers appear, turn off cursor capture in Studio.
 
-Right-click the portrait window or press S to bring up the separate controls. Leave Auto on and switch between loaded Chrome tabs. The app draws the selected page into a single 9:16 window. Keep the viewer and all source windows open and unminimized. You can work in Chrome or VS Code while the viewer sits behind them.
+Right-click the portrait window or press S to bring up the separate controls, and again (or Esc in them) to minimize them. Hover Upcast on the taskbar to see both windows. Leave Auto on and switch between loaded Chrome tabs. The app draws the selected page into a single 9:16 window. Keep the viewer and all source windows open and unminimized. You can work in Chrome or VS Code while the viewer sits behind them.
 
 Scene buttons lock the scene. Press A or click Auto to resume following Chrome. The buttons select a capture layout. They do not navigate your browser or start a server. If the pages are in different tabs in one Chrome window, switch with Chrome's tabs in Auto. For one-click manual switching, keep each page selected in its own Chrome window. The viewer needs a visible, unminimized window for the chosen scene.
 
@@ -78,7 +78,7 @@ cl /std:c++17 /utf-8 /EHsc /MT /O2 LeetCodePortrait.cpp icon.res gdi32.lib /link
 Hide viewer (H, or Ctrl+Alt+H from any app)
   Moves the viewer just off the edge of your screen. It keeps streaming at full
   quality; the controls panel shows a live preview. Show viewer brings it back.
-  Clicking Upcast on the taskbar opens the panel. The choice is remembered.
+  Clicking Upcast on the taskbar opens the panel, or shows both windows to pick from. The choice is remembered.
 
 Section zoom (Layout page, Zoom)
   Top and Bottom enlarge each section inside the app (100-300%), separately for each scene.
