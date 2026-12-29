@@ -23,7 +23,7 @@ bool panesClassic(const Pixels& px,int limit){
             while(x<sw&&!px.gray(x,row))++x;
             int l=x;
             while(x<sw&&px.gray(x,row))++x;
-            if(x-l>sw*0.22)runs[n++]={l,x};
+            if(x-l>sw*0.15)runs[n++]={l,x};
         }
         if(n!=2||runs[0].l>sw*.06||runs[1].r<sw*.94||runs[1].l-runs[0].r>sw*.05)continue;
         if(px.gray(sw*4/5,y-8)||px.gray(sw*39/100,y-8))continue;
@@ -44,7 +44,7 @@ bool panesTolerant(const Pixels& px,int limit){
             while(x<sw&&px.dark(x,row))++x;
             int l=x;
             while(x<sw&&!(px.dark(x,row)&&x+2<sw&&px.dark(x+1,row)&&px.dark(x+2,row)))++x;
-            if(x-l>sw*0.22){if(n<3)segs[n]={l,x};n++;}
+            if(x-l>sw*0.15){if(n<3)segs[n]={l,x};n++;}
         }
         if(n!=2)continue;
         auto [l0,r0]=segs[0];auto [l1,r1]=segs[1];
@@ -91,7 +91,7 @@ bool panesByGap(const Pixels& px,int limit){
         }
         if(n!=2)continue;
         int l0=seg[0].l,r0=seg[0].r,l1=seg[1].l,r1=seg[1].r;
-        if(l0>sw*.06||r1<sw*.94||l1-r0>sw*.05||r0-l0<sw*.2||r1-l1<sw*.2)continue;
+        if(l0>sw*.06||r1<sw*.94||l1-r0>sw*.05||r0-l0<sw*.15||r1-l1<sw*.15)continue;
         if(votes&&(abs(r0-E)>2||abs(l1-R)>2))return false;   // rows disagree
         votes++;L=l0;E=r0;R=l1;G=r1;memcpy(bg,m,3);
     }
@@ -106,7 +106,14 @@ bool panesByGap(const Pixels& px,int limit){
         }
         return best;
     };
-    int y=std::max(top(L,E),top(R,G));
+    int left=top(L,E),right=top(R,G),y=std::max(left,right);
+    // The right column can be split (code over test results), and walking up it then stops at
+    // that split. Both columns start level, so take the left one's top when the right has an edge there too.
+    if(right>left+4&&left>=8){
+        int edges=0;
+        for(int i=1;i<=5;i++){int x=R+(G-R)*i/6;edges+=isBg(x,left-3,bg)&&!isBg(x,left+3,bg);}
+        if(edges>=3)y=left;
+    }
     if(y<8||y>limit*.5f)return false;
     b={L+1,E-2,R+1,G-2,y};
     return true;
@@ -366,6 +373,27 @@ int structyTabNow(ID3D11Texture2D* frame){
     ctx->Unmap(web.sample.get(),0);
     return tab;
 }
+// The picture a lost layout was refused on, kept to find out why: rejected-1.bmp to -3 next to
+// layout.ini, oldest overwritten. The browser window only, and it stays on this PC.
+int keepRejected(int w,int h){
+    static int kept=0;
+    D3D11_MAPPED_SUBRESOURCE map{};
+    if(!web.sample||FAILED(ctx->Map(web.sample.get(),0,D3D11_MAP_READ,0,&map)))return 0;
+    int rows=std::min(h,sampleRows),number=kept++%3+1;
+    std::vector<unsigned char> px(size_t(w)*rows*4);
+    for(int y=0;y<rows;y++)memcpy(px.data()+size_t(y)*w*4,(const char*)map.pData+size_t(y)*map.RowPitch,size_t(w)*4);
+    ctx->Unmap(web.sample.get(),0);
+    std::wstring path=prefs.substr(0,prefs.find_last_of(L'\\'))+L"\\rejected-"+std::to_wstring(number)+L".bmp";
+    std::thread([path,w,rows,px=std::move(px)]{   // off the drawing thread: several MB
+        BITMAPFILEHEADER file{};BITMAPINFOHEADER info{};
+        file.bfType=0x4D42;file.bfOffBits=sizeof(file)+sizeof(info);file.bfSize=file.bfOffBits+DWORD(px.size());
+        info.biSize=sizeof(info);info.biWidth=w;info.biHeight=-rows;info.biPlanes=1;info.biBitCount=32;
+        if(FILE* f=_wfopen(path.c_str(),L"wb")){
+            fwrite(&file,sizeof(file),1,f);fwrite(&info,sizeof(info),1,f);fwrite(px.data(),1,px.size(),f);fclose(f);
+        }
+    }).detach();
+    return number;
+}
 extern std::wstring webTitle;
 bool sitePanes=false;           // true when the panes in b/cb came from detection
 struct { bool ok=false;int sw=0,sh=0,scene=-1;ULONGLONG at=0,failSince=0;std::wstring title; } lastLayout;
@@ -403,7 +431,7 @@ bool detectLayout(ID3D11Texture2D *frame){
     // Structy holds only on the same page: a new page must be recognized first.
     // Algro's dialogs blur the whole page; on the same problem its panels are still where they were.
     if(same&&(scene!=STRUCTY||fresh)){if(!lastLayout.failSince)lastLayout.failSince=now;if(now-lastLayout.failSince<8000||(scene==ALGRO&&fresh)){lastLayout.at=now;return true;}}
-    if(lastLayout.ok)logLine(L"layout lost: %s panes not found in a %dx%d page",names[scene],sw,sh);
+    if(lastLayout.ok)logLine(L"layout lost: %s panes not found in a %dx%d page (kept as rejected-%d.bmp)",names[scene],sw,sh,keepRejected(sw,sh));
     lastLayout.ok=false;sitePanes=false;
     return scene!=LC&&scene!=STRUCTY&&scene!=ALGRO;   // these refuse unknown layouts; CSES uses the fixed crop
 }
