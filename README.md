@@ -84,7 +84,7 @@ It takes about a minute and ends with `ALL PASSED`. The local voice test needs t
 | `work/detect.h`, `sources.h` | Recognizing pages and finding their panels |
 | `work/compose.h`, `frame.h` | Laying out and drawing the picture |
 | `work/panel*.h` | The control panel |
-| `work/camera.h`, `crowd.h`, `voice.h`, `music.h`, `requests.h`, `pomodoro.h`, `game.h`, `desktop.h` | One feature each |
+| `work/camera.h`, `crowd.h`, `props.h`, `voice.h`, `music.h`, `requests.h`, `pomodoro.h`, `game.h`, `desktop.h` | One feature each |
 | `work/zoomcheck.cpp`, `work/tests/` | Tests |
 | `work/live/` | Node.js helpers: TikTok chat, voices, Spotify |
 | `work/setup/` | The installer |

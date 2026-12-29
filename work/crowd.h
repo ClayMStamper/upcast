@@ -245,7 +245,7 @@ std::vector<uint32_t> buildLook(const std::wstring& id,unsigned& cannot){
 // ---- Walkers --------------------------------------------------------------------
 enum Mode{Falling,Standing,Walking};
 // What a character is doing besides walking around: chat commands, fights, cheering.
-enum Act{ActNone,ActWave,ActDance,ActSit,ActCheer,ActAir,ActFlip,ActFight,ActFought,ActHurt};
+enum Act{ActNone,ActWave,ActDance,ActSit,ActCheer,ActAir,ActFlip,ActFight,ActFought,ActHurt,ActLeap};   // ActLeap: a jump onto a platform (props.h)
 // ---- Characters are built on their own thread: a new outfit decodes art from disk (up to
 // ~150 ms), which on the drawing thread would freeze the stream for a few frames. A viewer
 // appears once their character is ready (usually within a frame or two).
@@ -298,6 +298,9 @@ struct Walker{
     unsigned cannot=0;   // poses this outfit has no art for (see buildLook)
     ULONGLONG talkUntil=0;   // speaking a text-to-speech line
     ULONGLONG nextClimb=0;   // no second climb attempt right away
+    // Platforms and objects (props.h): the piece they sit at, the one they're on their way to (and
+    // where: a spot, or a share of its width while jumping), trampoline bounces left, when to play next.
+    int perch=0,goal=0,bounces=0;float goalX=0;ULONGLONG nextPlay=0;
     int onKey=-1;float onLeft=0,onRight=0,onTop=0;   // the surface they stand on, as it was last frame
 };
 std::vector<Walker> crowd;
@@ -582,7 +585,8 @@ void crowdTick(){
     if(count!=crowdShown){crowdShown=count;panelNeeds=true;}
     if(panelNeeds)updatePanel();
 }
-struct Ledge{float left,right,top;bool solid;int key=-1;};   // key: which surface (0 floor, 1 Spotify card, 100+ platforms)
+struct Ledge{float left,right,top;bool solid;int key=-1;};   // key: which surface (0 floor, 1 Spotify card, 100+ Be right back's platforms, 1000+ yours)
+void propsLedges(std::vector<Ledge>& out);bool propsPlan(Walker& w);bool propsWalked(Walker& w);bool propsLanded(Walker& w,int key);void propsLeapStep(Walker& w,float dt);void propsPerch(Walker& w);   // props.h
 std::vector<Ledge> stageLedges;   // platforms of the Be right back scene, set while it shows
 const wchar_t* breakText=L"Be right back";
 // A gold crown, drawn as pixel art to match the characters (11 x 7 art pixels).
@@ -619,11 +623,13 @@ void drawCrowd(){
     if(boxSeen&&now-boxSeen<1500)ledges.push_back({lastBox.left+8*k,lastBox.right-8*k,lastBox.top,true,1});
     // (Standby screens have no card to stand on any more: just text, so they stay on the floor.)
     if(status==breakText)for(auto& l:stageLedges)ledges.push_back(l);
+    propsLedges(ledges);
     auto standingOn=[&](float x,float y)->int{
         for(int i=0;i<(int)ledges.size();i++)if(fabsf(y-ledges[i].top)<.75f&&x>=ledges[i].left&&x<=ledges[i].right)return i;
         return -1;
     };
     auto plan=[&](Walker& w){
+        if(propsPlan(w))return;
         if(roll(0,1)<.58f){
             w.mode=Walking;w.timer=roll(1.4f,4.5f);w.turnAtEdge=roll(0,1)<.6f;
             w.dir=w.x<minX+60*k?1:w.x>maxX-60*k?-1:(roll(0,1)<.5f?-1:1);
@@ -714,6 +720,8 @@ void drawCrowd(){
             if(u>=1){w.x=w.toX;w.y=w.toY;w.vx=w.vy=0;w.mode=Standing;w.phase=0;w.actT=0;w.actLen=9;w.squash=.12f;}
             continue;
         }
+        if(w.act==ActLeap){propsLeapStep(w,dt);continue;}
+        propsPerch(w);
         // The surface they stand on was resized or moved (Spotify size, text size, output size):
         // ride along to the same spot on it instead of dropping off.
         if(w.mode!=Falling&&!w.held&&w.onKey>=0){
@@ -772,6 +780,7 @@ void drawCrowd(){
                 break;
             }
             w.x=nx;w.anim+=dt*10;
+            if(propsWalked(w))continue;
             if(w.mode==Walking&&(w.timer-=dt)<=0)plan(w);
             if(w.mode==Falling)continue;
             if(standingOn(w.x,w.y)<0){w.mode=Falling;w.vy=0;if(!w.vx)w.vx=w.dir*speed*.8f;}
@@ -800,6 +809,7 @@ void drawCrowd(){
                 if(w.act==ActAir||w.act==ActFlip){w.act=ActNone;w.tilt=0;}
                 if(w.dropping){w.dropping=false;if(!w.said.empty()&&!w.saidAt)w.saidAt=nowMs();}
                 if(!w.act&&!w.queued.empty()){auto c=w.queued,a=w.queuedArg;w.queued.clear();w.queuedArg.clear();startAct(w,c,a);}
+                propsLanded(w,ledges[land].key);
             }else{w.x=nx;w.y=ny;w.vy=vy;}
         }
     }
@@ -860,7 +870,8 @@ void drawCrowd(){
         else if(w.act==ActFlip&&!ground){frame=0;}
         else if(w.act==ActWave&&ground){an=ASpell;frame=int(w.actT*6)%2?5:4;}
         else if(w.act==ActCheer&&ground){bool up=int(w.actT*5)%2;an=up?ASpell:AEmote;frame=up?5:2;lift=up?-3*sc:0;}
-        else if(w.act==ActSit&&ground){an=ASit;frame=w.actT<.12f?0:1;drop=8*sc;}
+        else if(w.act==ActSit&&ground&&w.phase==1){an=ASit;frame=2;drop=sc;}                       // on a bench
+        else if(w.act==ActSit&&ground){an=ASit;frame=w.actT<.12f?0:1;drop=8*sc;if(w.phase==2)row=w.dir<0?1:3;}   // on the floor; by a campfire, facing it
         else if(w.act==ActDance&&ground){
             static const int moves[8][3]={{ASpell,2,5},{AWalk,1,2},{AEmote,2,2},{AWalk,3,6},{ASpell,2,4},{ASpell,2,2},{AEmote,2,2},{ASpell,2,5}};
             int beat=int(w.actT/.3f)%8;an=moves[beat][0];row=moves[beat][1];frame=moves[beat][2];

@@ -219,8 +219,94 @@ void pageStream(Ui& u){
     u.name(L"Divider",L"Problem and code",115);u.choice({{8,L"None"},{9,L"Dark"},{10,L"Cyan"}},8+divider,uiL+120,uiW-120);u.next();
 }
 
-// ---- Viewers: chatters as characters, and test viewers to try things with ---------------------
+// ---- Viewers: chatters as characters, and test viewers to try things with. Its second half,
+// Platforms, puts things on the stream for them to play on (props.h). ----------------------------
+int viewersPage=0;   // 0 Characters, 1 Platforms
+PropPictures propsPanel;
+float propMapX=uiL,propMapY=0,propMapW=120,propMapH=214;   // the small stage on the Platforms page, for dragging
+// A picture centered in a box, each art pixel a whole number of screen pixels.
+void drawPropArt(const PropArt& a,float x,float y,float w,float h){
+    float n=std::max(1.f,floorf(std::min(w*ui/a.w,h*ui/a.h)))/ui,pw=a.w*n,ph=a.h*n;
+    float l=roundf((x+(w-pw)/2)*ui)/ui,t=roundf((y+(h-ph)/2)*ui)/ui;
+    if(auto pic=propPicture(propsPanel,panel.get(),a))panel->DrawBitmap(pic,D2D1::RectF(l,t,l+pw,t+ph),1.f,D2D1_BITMAP_INTERPOLATION_MODE_NEAREST_NEIGHBOR);
+}
+void pagePlatforms(Ui& u){
+    bool full=props.size()>=propsMost;
+    u.toggle(232,uiL,uiW,L"Show platforms",propsOn,!viewersOn?L"They show once characters are on":props.empty()?L"Click a piece below to add it":std::to_wstring(props.size())+(props.size()==1?L" piece on stream":L" pieces on stream"));u.next();
+
+    u.section(L"Add a piece",full?L"That's the most, "+std::to_wstring(propsMost):L"Characters use them on their own",full?hue::warn:hue::muted);
+    for(int row=0;row<2;row++){
+        for(int i=0;i<4;i++){
+            int kind=row*4+i,id=240+kind;float x=colX(i,4),w=colW(4),h=66;
+            u.put(id,x,u.y,w,h);
+            if(!u.draw())continue;
+            bool over=hover==id&&!full;
+            uiBox(x,u.y,w,h,8,over?hue::raised:hue::surface);uiEdge(x,u.y,w,h,8,over?hue::edgeOn:hue::edge);
+            drawPropArt(propArt(kind,propWidens(kind)?3:0,0),x+5,u.y+4,w-10,39);
+            uiText(propNames[kind],x,u.y+44,w,16,full?0x5a5a5a:over?hue::bright:0xa6a6a6,tinyLabel.get(),1);
+        }
+        u.next(66);
+    }
+
+    u.section(L"Place them",L"Drag here, or on the viewer");
+    propMapY=u.y;propMapW=roundf(propMapH*W/float(H));
+    u.put(260,propMapX,u.y,propMapW,propMapH);
+    if(u.draw()){   // the stage in small: the camera and Spotify card as plain areas, the pieces as they look
+        float m=propMapH/H;ULONGLONG now=nowMs();
+        uiBox(propMapX,u.y,propMapW,propMapH,8,0x0b0b0b);
+        panel->PushAxisAlignedClip(D2D1::RectF(propMapX+1,u.y+1,propMapX+propMapW-1,u.y+propMapH-1),D2D1_ANTIALIAS_MODE_ALIASED);
+        auto area=[&](float l,float t,float r,float b,const wchar_t* nm){
+            uiBox(propMapX+l*m,u.y+t*m,(r-l)*m,(b-t)*m,0,0x191919);if((b-t)*m>16)uiText(nm,propMapX+l*m,u.y+t*m,(r-l)*m,(b-t)*m,0x5a5a5a,tinyLabel.get(),1);
+        };
+        if(camTop()>0)area(0,0,float(W),float(camTop()),L"Camera");
+        if(camLow()>0)area(0,float(H-camLow()),float(W),float(H),L"Camera");
+        if(musicBoxOn)area(musicBox.left,musicBox.top,musicBox.right,musicBox.bottom,L"");
+        float fy=u.y+propsFloor()*m;uiBox(propMapX,fy,propMapW,1,0,0x2e2e2e);
+        for(int pass=0;pass<2;pass++)for(auto& p:props){
+            if(propFloats(p.kind)!=(pass==0))continue;
+            auto b=propBox(p,now,true);auto& a=propArt(p.kind,p.size,0);
+            auto r=D2D1::RectF(propMapX+b.left*m,u.y+b.top*m,propMapX+b.right*m,u.y+b.bottom*m);
+            if(auto pic=propPicture(propsPanel,panel.get(),a))panel->DrawBitmap(pic,r,propsShown()?1.f:.45f,D2D1_BITMAP_INTERPOLATION_MODE_LINEAR);
+            if(p.id==propSel){uiColor(hue::mint);panel->DrawRoundedRectangle(D2D1::RoundedRect(D2D1::RectF(r.left-3,r.top-3,r.right+3,r.bottom+3),3,3),pen.get(),1.2f);}
+        }
+        panel->PopAxisAlignedClip();
+        uiEdge(propMapX,u.y,propMapW,propMapH,8,hover==260||propHeld?hue::edgeOn:hue::edge);
+    }
+    {   // beside it: the chosen piece, then what applies to all of them
+        float keep=u.y,x=propMapX+propMapW+16,w=uiR-x,half=(w-8)/2;
+        Prop* p=propById(propSel);
+        if(p){
+            if(u.draw())uiText(propNames[p->kind],x,u.y-4,w,24,hue::text,normal.get());
+            u.y+=26;
+            if(propWidens(p->kind)){u.choice({{250,L"Small"},{251,L"Medium"},{252,L"Large"}},250+p->size,x,w);u.y+=ctlH+8;}
+            u.button(253,x,w,L"Remove");
+        }else if(u.draw())uiWrap(props.empty()?L"Nothing placed yet. Add a piece above, or start from a ready-made scene.":
+            L"Click a piece to resize or remove it. Bricks, grass, clouds and the dance floor float; the rest stand on whatever is under them.",x,u.y,w,hue::muted,true);
+        u.y=keep+propMapH-2*ctlH-8;
+        u.button(254,x,half,L"Undo");u.button(255,x+half+8,half,L"Clear all");u.y+=ctlH+8;
+        u.button(48,x,w,L"Drop a test viewer");
+        u.y=keep;
+    }
+    u.next(propMapH);
+
+    u.section(L"Ready-made",L"Replaces what's there  ·  Undo brings it back");
+    u.button(256,colX(0,2),colW(2),L"Park");u.button(257,colX(1,2),colW(2),L"Playground");u.next();
+}
+bool propClick(int id,float x,float y,HWND w){
+    if(id==230||id==231){if(viewersPage!=id-230){viewersPage=id-230;resizeTools();}changed();return true;}
+    if(id==232){propsOn=!propsOn;changed();return true;}
+    if(id>=240&&id<240+propKinds){propAdd(id-240);return true;}
+    if(id>=250&&id<=252){propResize(id-250);return true;}
+    if(id==253){propRemove(propSel);return true;}
+    if(id==254){propsUndo();return true;}
+    if(id==255){propsClear();return true;}
+    if(id==256||id==257){propsScene(id-256);return true;}
+    if(id==260){if(propGrab((x-propMapX)*W/propMapW,(y-propMapY)*H/propMapH,true))SetCapture(w);updatePanel();return true;}
+    return false;
+}
 void pageViewers(Ui& u){
+    u.choice({{230,L"Characters"},{231,L"Platforms"}},230+viewersPage,uiL,uiW);u.next();u.gap(6);
+    if(viewersPage==1){pagePlatforms(u);return;}
     u.section(L"Characters",L"Chatters drop in as characters");
     std::wstring on=crowdShown?std::to_wstring(crowdShown)+L" on screen  ·  drag them with the mouse":L"Drag them around with the mouse";
     u.toggle(45,uiL,uiW,L"Show characters",viewersOn,viewersOn?on:L"Off");u.next();

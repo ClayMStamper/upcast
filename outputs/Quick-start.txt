@@ -96,7 +96,8 @@ Control panel pages (tabs at the top; Tab and Shift+Tab step through them):
   Layout    the scene, its own settings (VS Code, Game, Chrome tab), the problem/code split, zoom
   Stream    your TikTok username, Be right back and Hide viewer, output size, frame rate, sharpening,
             and Look: transition, mouse pointer and divider
-  Viewers   chatters as characters, and test viewers (drop, gift, likes, follow, test chat)
+  Viewers   chatters as characters, test viewers (drop, gift, likes, follow, test chat), and
+            Platforms: things on the stream for the characters to play on
   Voice     chat read aloud: what's read, which voices, the queue, your ElevenLabs account
   Music     the Spotify now-playing card and song requests
   Timer     the focus timer (the tab shows the time left while it runs)
@@ -148,6 +149,19 @@ Viewers (Viewers page)
   - Try it: Drop a viewer, Send a gift, Likes, Follow, !moves and Test chat. Test viewers show on
     stream. Keys in the viewer or panel: D drop, G gift, K likes, N follow, C next move.
   - Character size and Name and chat text change their size separately.
+
+Platforms (Viewers page > Platforms)
+  Click a piece to put it on the stream, up to 12. Characters use them on their own:
+  - Bricks, Grass: they jump up and stand on them.   - Cloud: drifts from side to side with them.
+  - Dance floor: whoever is on it dances.            - Trampoline: a few big bounces and flips.
+  - Bench, Campfire: up to two sit down.             - Chest: opens in a burst of coins, then
+                                                       needs about half a minute to refill.
+  Drag a piece on the small stage in the panel, or right on the viewer. Bricks, grass, clouds and
+  the dance floor float where you leave them; the rest drop onto whatever is under them, and ride
+  along when you move it. Click a piece to resize or remove it (or press Delete).
+  Park and Playground are ready-made scenes. They replace what's there; Undo brings it back.
+  Pieces scale with Character size, are remembered, stand above the camera when it's at the
+  bottom, and step aside for Be right back, which has platforms of its own.
   - Max characters (slider, 6 to 30, normally 14): how many are on screen at once. It works right
     away, even live: lower it and the extras fade out, quietest first. When it's full, the quietest
     one leaves to make room for a new chatter (gifters stay longest).

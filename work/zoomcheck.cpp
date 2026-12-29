@@ -84,6 +84,41 @@ int main(){
    algroWhole=false;b={};
    puts("PASS: Algro: every dock arrangement, light and dark, with a menu open; other pages refused");
  }
+ {   // LeetCode in its snow: flakes fall over everything, and the layout must not move by a pixel
+   struct Look{int page,head,panel,edge,text;};
+   for(auto look:{Look{0x0f0f0f,0x333333,0x262626,0x4a4a4a,0xc0c0c0},Look{0xf0f0f0,0xfafafa,0xffffff,0xdedede,0x404040}}){
+     const int sw=1700,sh=1000;std::vector<unsigned char> img(sw*sh*4);unsigned seed=7;
+     auto rnd=[&](int n){seed=seed*1664525u+1013904223u;return int((seed>>12)%n);};
+     auto fill=[&](int l,int t,int r,int bt,int c){for(int y=t;y<bt;y++)for(int x=l;x<r;x++){auto q=&img[(y*sw+x)*4];q[0]=c&255;q[1]=c>>8&255;q[2]=c>>16&255;q[3]=255;}};
+     auto page=[&](int cut){
+       fill(0,0,sw,sh,look.page);fill(0,0,sw,90,look.head);
+       for(auto [l,r]:{std::pair{10,cut},std::pair{cut+8,sw-10}}){
+         fill(l,136,r,sh-10,look.edge);fill(l+1,137,r-1,sh-11,look.panel);fill(l+1,137,r-1,161,look.head);
+         for(int y=190;y<sh-30;y+=22)fill(l+20,y,l+20+(y*37)%(r-l-60),y+10,look.text);
+       }
+       fill(cut+9,196,sw-11,197,look.page);fill(cut+8,700,sw-10,708,look.page);fill(cut+9,708,sw-11,732,look.head);   // the tests, under the code
+     };
+     auto snow=[&](int n){for(int i=0;i<n;i++){
+       int cx=rnd(sw),cy=rnd(sh),rad=rnd(12)?1+rnd(3):8+rnd(8),a=rad>4?40:255;
+       for(int y=std::max(0,cy-rad);y<std::min(sh,cy+rad);y++)for(int x=std::max(0,cx-rad);x<std::min(sw,cx+rad);x++)for(int c=0;c<3;c++){auto& v=img[(y*sw+x)*4+c];v=(unsigned char)((v*(255-a)+(look.page>0x808080?170:255)*a)/255);}
+     }};
+     Pixels px{img.data(),sw*4,sw,sh};
+     page(800);b={};assert(leetcodePanes(px,sh,false));const Bounds clear=b;
+     assert(abs(b.left-11)<=2&&abs(b.end-798)<=2&&abs(b.right-809)<=2&&abs(b.edge-(sw-12))<=2&&abs(b.y-137)<=2);
+     auto same=[&](int slack){return abs(b.left-clear.left)<=slack&&abs(b.end-clear.end)<=slack&&abs(b.right-clear.right)<=slack&&abs(b.edge-clear.edge)<=slack&&abs(b.y-clear.y)<=slack;};
+     int found=0;
+     for(int i=0;i<60;i++){
+       page(800);snow(250);
+       assert(leetcodePanes(px,sh,true)&&same(0));                       // kept exactly
+       Bounds keep=b;b={};if(leetcodePanes(px,sh,false)){found++;assert(same(3));}b=keep;   // and found from nothing
+     }
+     assert(found>=55);
+     page(1000);snow(250);assert(leetcodePanes(px,sh,true)&&abs(b.end-998)<=12&&abs(b.right-1009)<=12);   // a dragged divider still moves it at once
+     page(1010);assert(leetcodePanes(px,sh,true)&&abs(b.end-1008)<=2);   // even by a little
+     fill(0,0,sw,sh,look.page);b=clear;assert(!leetcodePanes(px,sh,true));
+   }
+   b={};puts("PASS: LeetCode's snow never moves the layout, dark and light; a dragged divider still does");
+ }
  assert(classify(L"CSES - Restaurant Customers - Google Chrome")==CSES);
  assert(classify(L"Profile · Private · algro - Google Chrome")==-1);
  assert(classify(L"Personal email - Google Chrome")==-1);
@@ -275,6 +310,71 @@ int main(){
     viewersMax=6;trimCrowd(1);assert(shown()==5);      // room for one newcomer
     viewersMax=1;trimCrowd(0);assert(shown()==1&&!gone(2));   // the held one goes last
     crowd.clear();viewersMax=14;trimCrowd(1);assert(shown()==0);
+  }
+  static bool platformsDone=false;
+  if(!platformsDone){platformsDone=true;   // Platforms: saved and read back, objects rest on what's under them and ride along, placing, undo
+    int w0=W,h0=H;W=1080;H=1920;crowd.clear();viewersOn=true;propsOn=true;status.clear();
+    props=propsParse(L"0,1,2500,7000;5,0,2500,3000;9,0,1,1;1,7,5,5;junk;3,2,10001,5;2,2,5000,4000");
+    assert(props.size()==3&&props[0].kind==PBricks&&props[1].kind==PBench&&props[2].kind==PCloud&&props[2].size==2);
+    assert(propsText(props)==L"0,1,2500,7000;5,0,2500,3000;2,2,5000,4000;");
+    {std::wstring many;for(int i=0;i<40;i++)many+=L"0,0,100,100;";assert(propsParse(many).size()==propsMost);}
+    auto settle=[]{for(int i=0;i<400;i++)propsSettle(.016f);};
+    settle();
+    const int brick=props[0].id,bench=props[1].id;
+    assert(propById(bench)->on==brick&&fabsf(propById(bench)->y-.7f)<.001f);            // fell onto the bricks
+    propById(brick)->x=.5f;propById(brick)->y=.6f;propsSettle(.016f);
+    assert(propById(bench)->on==brick&&fabsf(propById(bench)->x-.5f)<.002f&&fabsf(propById(bench)->y-.6f)<.001f);   // rides along
+    propRemove(brick);settle();
+    assert(props.size()==2&&propById(bench)->on==0&&fabsf(propById(bench)->y*H-propsFloor())<1);   // nothing under it: down to the floor
+    propsUndo();assert(props.size()==3&&propById(brick)&&propById(bench)->on==-1);
+    propsClear();assert(props.empty());propsUndo();assert(props.size()==3);
+    // dragging: a click changes nothing, a drag does and can be undone
+    props=propsParse(L"0,1,5000,5000;");propsBack.clear();
+    assert(!propGrab(20,20)&&propGrab(540,965)&&propHeld==props[0].id);propDrag(541,966);propRelease();
+    assert(!propHeld&&propsBack.empty()&&props[0].x==.5f);
+    assert(propGrab(540,965));propDrag(740,1165);propRelease();
+    assert(fabsf(props[0].x*W-740)<2&&fabsf(props[0].y*H-1160)<2&&propsBack.size()==1);
+    assert(propGrab(740,1165));propDrag(99999,99999);propRelease();
+    {auto b=propBox(props[0],nowMs(),true);assert(b.right<=W-safeLeft()+1&&b.bottom<=H);}   // always whole, on the stream
+    for(int size=0;size<4;size++){auto& a=propArt(PGrass,size,0);for(int x=5;x<a.w-5;x++)for(int y=a.line;y<a.line+8;y++)assert(a.px[y*a.w+x]>>24==255);}   // solid ground
+    for(int kind=PTrampoline;kind<propKinds;kind++){auto& a=propArt(kind,0,0);assert(a.h-a.line<=2);}                          // objects stand on their feet
+    // which jumps are possible, and a jump that lands on its piece while that moves
+    {Ledge to{400,700,1500,false,1001};float sc=2;
+     assert(propsReach(500,1910,to,sc)&&propsReach(200,1910,to,sc)&&!propsReach(10,1910,to,sc)&&!propsReach(500,1965,to,sc)&&propsReach(500,900,to,sc)&&!propsReach(500,600,to,sc));}
+    for(int kind:{int(PBricks),int(PCloud),int(PDance),int(PTrampoline)}){
+      props=propsParse(std::to_wstring(kind)+L",1,5000,8500;");settle();
+      crowd.clear();{Walker v;v.id=L"a";v.dropping=false;v.mode=Standing;v.x=400;v.y=propsFloor();v.onKey=0;crowd.push_back(std::move(v));}
+      Walker& v=crowd[0];propsLeap(v,props[0].id,.5f);assert(v.act==ActLeap);
+      for(int i=0;i<200&&v.act==ActLeap;i++){if(propFloats(kind))props[0].x+=.0005f;v.actT+=.016f;propsLeapStep(v,.016f);}
+      Ledge l;assert(propSurface(props[0],nowMs(),l)&&fabsf(v.y-l.top)<9&&v.x>=l.left&&v.x<=l.right);
+      if(kind==PTrampoline)assert(v.mode==Falling&&v.vy<0&&v.bounces>=3);                // sent up again
+      else if(kind==PDance)assert(v.act==ActDance);
+      else assert(v.mode==Standing&&!v.act);
+    }
+    // a bench seats two, one on each side; a chest opens once, then needs time
+    props=propsParse(L"5,0,5000,9900;");settle();crowd.clear();
+    for(int i=0;i<3;i++){Walker v;v.id=std::to_wstring(i);v.dropping=false;v.mode=Walking;v.y=propsFloor();v.onKey=0;crowd.push_back(std::move(v));}
+    for(int i=0;i<2;i++){auto& v=crowd[i];v.goalX=propSpot(props[0],v,nowMs());v.goal=props[0].id;v.x=v.goalX;v.dir=1;assert(propsWalked(v)&&v.act==ActSit&&v.phase==1&&v.perch==props[0].id);}
+    assert(fabsf(crowd[0].x-crowd[1].x)>50&&propUsers(props[0].id,&crowd[2])==2);
+    props.clear();propsPerch(crowd[0]);assert(!crowd[0].perch&&!crowd[0].act);            // taken away: they get up
+    props=propsParse(L"7,0,5000,9900;");settle();
+    {auto& v=crowd[2];v.goalX=propSpot(props[0],v,nowMs());v.goal=props[0].id;v.x=v.goalX;v.dir=1;assert(propsWalked(v)&&v.act==ActCheer&&props[0].openUntil>nowMs());
+     ULONGLONG until=props[0].openUntil;v.goal=props[0].id;v.mode=Walking;propsWalked(v);assert(props[0].openUntil==until);}
+    // new pieces find room: a dozen of every kind, all on stream, and not one more
+    props.clear();bits.clear();crowd.clear();
+    for(int i=0;i<propsMost+3;i++)propAdd(i%propKinds);
+    assert(props.size()==propsMost);settle();
+    for(auto& p:props){auto b=propBox(p,nowMs(),true);assert(b.left>=safeLeft()-1&&b.right<=W-safeLeft()+1&&b.top>=0&&(propFloats(p.kind)||p.on>=0));}
+    for(int s:{0,1}){propsScene(s);settle();assert(props.size()==5);for(auto& p:props)if(p.kind==PChest)assert(p.on>0);}   // the chest is up on its platform
+    // the page: both halves fit, every control can be hit, and nothing overlaps
+    toastUntil=0;int tab=panelTab;panelTab=4;for(viewersPage=0;viewersPage<2;viewersPage++)for(int sel:{0,1}){
+      propSel=sel?props[0].id:0;assert(pageHeight()<=920);
+      auto list=pageControls(4);
+      for(size_t i=0;i<list.size();i++)for(size_t j=i+1;j<list.size();j++){auto& p=list[i].second;auto& q=list[j].second;assert(p.right<=q.left+.5f||q.right<=p.left+.5f||p.bottom<=q.top+.5f||q.bottom<=p.top+.5f);}
+      if(viewersPage)for(auto& [id,r]:list)assert(hit((r.left+r.right)/2,(r.top+r.bottom)/2)==id);
+    }
+    viewersPage=0;panelTab=tab;props.clear();propsBack.clear();propSel=0;crowd.clear();bits.clear();floaters.clear();W=w0;H=h0;viewersOn=false;
+    puts("PASS: platforms: saved, carried, climbed, sat on and opened; placing, undo and the page");
   }
   {   // text to speech: commands, cleanup, blocked words
     std::wstring r;loadVoiceBlocked();
