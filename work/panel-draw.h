@@ -7,6 +7,7 @@ void renderPanel(HWND w){
         check_hresult(factory2d->CreateHwndRenderTarget(D2D1::RenderTargetProperties(),
             D2D1::HwndRenderTargetProperties(w,D2D1::SizeU(r.right,r.bottom)),panel.put()));
         panel->SetDpi(96*ui,96*ui);
+        propsPanel.made.clear();   // pictures belong to the window they were made for
         check_hresult(panel->CreateSolidColorBrush(D2D1::ColorF(0xffffff),pen.put()));
     }
     // Dark and quiet: near-black, flat controls, one mint accent.

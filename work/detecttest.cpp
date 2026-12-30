@@ -18,6 +18,8 @@ int main(int argc,char**argv){
         b={};bool tolerant=panesTolerant(p,std::min(limit,800));Bounds bt=b;
         b={};bool gap=panesByGap(p,limit);Bounds bg=b;
         b={};algroWhole=false;bool dock=algroDock(p,limit);printf("algro=%d whole=%d [%d %d %d %d y%d]  ",dock,algroWhole,b.left,b.end,b.right,b.edge,b.y);
+        static Bounds held;static bool has=false;b=held;bool still=has&&panesStill(p,limit);bool lc=leetcodePanes(p,limit,has);if(lc){held=b;has=true;}
+        printf("leetcode=%d still=%d [%d %d %d %d y%d]  ",lc,still,b.left,b.end,b.right,b.edge,b.y);
         cb={};bool cses=csesColumn(p,limit);
         printf("%s %dx%d  classic=%d [%d %d %d %d y%d]  tolerant=%d [%d %d %d %d y%d]  cses=%d [%d %d top%d]  gap=%d [%d %d %d %d y%d]\n",
             strrchr(argv[i],'\\')?strrchr(argv[i],'\\')+1:argv[i],w,h,

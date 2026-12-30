@@ -83,6 +83,7 @@ void paint(std::wstring msg=L""){
     drawCamera();   // over the scene, so it stays put while scenes fade into each other
     drawNowPlaying();
     drawPomodoro();
+    drawProps();
     drawCrowd();
     drawRequestToaster();
     check_hresult(dc->EndDraw());
@@ -99,6 +100,7 @@ void tick(){
     pomoTick();
     tiktokTick();
     crowdTick();
+    propsTick();
     voiceTick();
     requestsTick();
     static bool wasPaused=false;

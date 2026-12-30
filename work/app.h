@@ -98,6 +98,7 @@ int voiceVolume=100,voiceEngine=0;  // engine: 0 free voices, 1 ElevenLabs, 2 El
 extern std::wstring voiceKey;
 void retryKey();std::wstring keyStored;bool keyUnread=false;   // a saved key that could not be decrypted yet: kept, retried
 std::wstring protectKey(const std::wstring& key);
+void propsLoad(const std::wstring& ini);void propsSave(const std::wstring& ini);   // props.h
 void requestsLoad(const std::wstring& ini);void requestsSave(const std::wstring& ini);   // requests.h
 std::wstring unprotectKey(const std::wstring& hex);
 std::wstring gameExe;   // the picked game's program file, e.g. VALORANT-Win64-Shipping.exe

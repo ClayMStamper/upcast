@@ -28,6 +28,8 @@
 #include "tiktok.h"
 #include "picks.h"
 #include "crowd.h"
+#include "props-art.h"
+#include "props.h"
 #include "voice.h"
 #include "requests.h"
 #include "perf.h"
@@ -170,7 +172,7 @@ LRESULT CALLBACK proc(HWND w,UINT m,WPARAM k,LPARAM l){
             // A character under the mouse is picked up; anywhere else drags the window.
             RECT c{};GetClientRect(w,&c);
             float fx=GET_X_LPARAM(l)*float(W)/std::max(1L,c.right),fy=GET_Y_LPARAM(l)*float(H)/std::max(1L,c.bottom);
-            if(pomoGrab(fx,fy)||grabViewer(fx,fy)){SetCapture(w);return 0;}   // the timer card moves where it's dropped
+            if(pomoGrab(fx,fy)||grabViewer(fx,fy)||propGrab(fx,fy)){SetCapture(w);return 0;}   // the timer card and platforms move where they're dropped
             dragWindow(w);return 0;
         }
         case WM_MOUSEMOVE:{
@@ -178,11 +180,12 @@ LRESULT CALLBACK proc(HWND w,UINT m,WPARAM k,LPARAM l){
             float fx=GET_X_LPARAM(l)*float(W)/std::max(1L,c.right),fy=GET_Y_LPARAM(l)*float(H)/std::max(1L,c.bottom);
             if(pomoHeld){pomoDrag(fx,fy);SetCursor(LoadCursor(nullptr,IDC_SIZEALL));}
             else if(heldViewer>=0){dragViewer(fx,fy);SetCursor(LoadCursor(nullptr,IDC_SIZEALL));}
-            else if(overViewer(fx,fy)||pomoOver(fx,fy))SetCursor(LoadCursor(nullptr,IDC_HAND));
+            else if(propHeld){propDrag(fx,fy);SetCursor(LoadCursor(nullptr,IDC_SIZEALL));}
+            else if(overViewer(fx,fy)||pomoOver(fx,fy)||propOver(fx,fy))SetCursor(LoadCursor(nullptr,IDC_HAND));
             break;
         }
-        case WM_LBUTTONUP:if(pomoHeld){pomoRelease();ReleaseCapture();}if(heldViewer>=0){releaseViewer();ReleaseCapture();}return 0;
-        case WM_CAPTURECHANGED:pomoRelease();if(heldViewer>=0)releaseViewer();return 0;
+        case WM_LBUTTONUP:if(pomoHeld){pomoRelease();ReleaseCapture();}if(heldViewer>=0){releaseViewer();ReleaseCapture();}if(propHeld){propRelease();ReleaseCapture();}return 0;
+        case WM_CAPTURECHANGED:pomoRelease();propRelease();if(heldViewer>=0)releaseViewer();return 0;
         case WM_POMOICON:   // the timer's tray icon or its notification was clicked: open the panel on Timer
             if(LOWORD(l)==WM_LBUTTONUP||LOWORD(l)==NIN_BALLOONUSERCLICK){panelTab=6;openPanel();SetForegroundWindow(controls);changed();}
             else if(LOWORD(l)==WM_RBUTTONUP)pomoTrayMenu();

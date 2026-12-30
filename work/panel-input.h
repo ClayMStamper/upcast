@@ -53,6 +53,7 @@ LRESULT CALLBACK panelProc(HWND w,UINT m,WPARAM k,LPARAM l){
             int order[]={0,7,1,4,2,5,6,3},i=0;while(order[i]!=panelTab)i++;
             panelTab=order[(i+(GetKeyState(VK_SHIFT)<0?7:1))%8];resizeTools();changed();
         }
+        else if(k==VK_DELETE&&panelTab==4&&viewersPage==1&&propSel)propRemove(propSel);
         else if(k==VK_ESCAPE||k=='S')putPanelAway();
         else if(k==VK_LEFT||k==VK_UP||k==VK_DOWN||k==VK_RIGHT){
             focusCode=false;split=std::clamp(split+(k==VK_LEFT||k==VK_UP?-1:1),20,80);changed();
@@ -62,18 +63,20 @@ LRESULT CALLBACK panelProc(HWND w,UINT m,WPARAM k,LPARAM l){
     case WM_MOUSEMOVE:{
         if(draggingPreview){
             if(pomoHeld)pomoDrag((x-previewX)*W/previewW,(y-previewTop())*H/previewH);
+            else if(propHeld)propDrag((x-previewX)*W/previewW,(y-previewTop())*H/previewH);
             else dragViewer((x-previewX)*W/previewW,(y-previewTop())*H/previewH);
             SetCursor(LoadCursor(nullptr,IDC_SIZEALL));return 0;
         }
         if(monitorOpen&&id<0&&!closeAsk){
             float top=float(previewTop());
-            if(x>=previewX&&x<previewX+previewW&&y>=top&&y<top+previewH&&(overViewer((x-previewX)*W/previewW,(y-top)*H/previewH)||pomoOver((x-previewX)*W/previewW,(y-top)*H/previewH))){
+            if(x>=previewX&&x<previewX+previewW&&y>=top&&y<top+previewH&&(overViewer((x-previewX)*W/previewW,(y-top)*H/previewH)||pomoOver((x-previewX)*W/previewW,(y-top)*H/previewH)||propOver((x-previewX)*W/previewW,(y-top)*H/previewH))){
                 SetCursor(LoadCursor(nullptr,IDC_HAND));return 0;
             }
         }
         if(dragZoom){dragMagnifier(x);changed();return 0;}
         if(dragVolume){dragVoiceVolume(x);return 0;}
         if(dragCrowd){dragViewersMax(x);return 0;}
+        if(propHeld){propDrag((x-propMapX)*W/propMapW,(y-propMapY)*H/propMapH);SetCursor(LoadCursor(nullptr,IDC_SIZEALL));return 0;}
         if(camDragId>=0){camSlide(camDragId,x);return 0;}
         if(fieldDrag){SendMessageW(fieldDrag->e,EM_SETSEL,fieldAnchor,fieldIndex(*fieldDrag,x));return 0;}
         if(sliding){moveSplit(x);return 0;}
@@ -129,7 +132,7 @@ LRESULT CALLBACK panelProc(HWND w,UINT m,WPARAM k,LPARAM l){
         if(id<0&&monitorOpen){
             float top=float(previewTop());
             if(x>=previewX&&x<previewX+previewW&&y>=top&&y<top+previewH&&
-               (pomoGrab((x-previewX)*W/previewW,(y-top)*H/previewH)||grabViewer((x-previewX)*W/previewW,(y-top)*H/previewH))){draggingPreview=true;SetCapture(w);return 0;}
+               (pomoGrab((x-previewX)*W/previewW,(y-top)*H/previewH)||grabViewer((x-previewX)*W/previewW,(y-top)*H/previewH)||propGrab((x-previewX)*W/previewW,(y-top)*H/previewH))){draggingPreview=true;SetCapture(w);return 0;}
         }
         if(id<0){if(y<headerH)dragWindow(w);return 0;}
         if(id==39){zoomPan=!zoomPan;changed();return 0;}
@@ -192,6 +195,7 @@ LRESULT CALLBACK panelProc(HWND w,UINT m,WPARAM k,LPARAM l){
         if(id==66){if(!voiceOn)setVoiceOn(true);testVoice();return 0;}
         if(id==67||id==79){voiceAll=id==79;changed();return 0;}
         if(id==68){dragVolume=true;SetCapture(w);dragVoiceVolume(x);return 0;}
+        if(propClick(id,x,y,w))return 0;
         if(id==116){dragCrowd=true;SetCapture(w);dragViewersMax(x);return 0;}
         if(id==70||id==74||id==75){voiceEngine=id==70?0:id==74?1:2;changed();return 0;}
         if(id==71){
@@ -267,11 +271,12 @@ LRESULT CALLBACK panelProc(HWND w,UINT m,WPARAM k,LPARAM l){
         else {split=45;pan=codePan=0;focusCode=false;if(framed(scene))framing()=2;zoomTop[scene]=zoomBottom[scene]=100;if(scene==GAME){zoomTop[GAME]=gameDefaultZoom(gameExe);gameBlur=true;}if(scene==DESKTOP)deskBlur=true;if(coding(scene)){editorLeft=0;editorZoom=0;vs.side=0;trackRow=true;setZoom(225);}}
         changed();return 0;
     case WM_LBUTTONUP:
-        if(draggingPreview){draggingPreview=false;pomoRelease();releaseViewer();ReleaseCapture();return 0;}
+        if(draggingPreview){draggingPreview=false;pomoRelease();propRelease();releaseViewer();ReleaseCapture();return 0;}
+        if(propHeld){propRelease();ReleaseCapture();return 0;}
         if(fieldDrag){fieldDrag=nullptr;ReleaseCapture();return 0;}
         if(camDragId>=0){camDragId=-1;ReleaseCapture();updatePanel();return 0;}
         if(sliding||dragZoom||dragVolume||dragCrowd){sliding=false;dragZoom=false;dragVolume=false;dragCrowd=false;ReleaseCapture();}return 0;
-    case WM_CAPTURECHANGED:if(draggingPreview){draggingPreview=false;pomoRelease();releaseViewer();}sliding=false;dragZoom=false;dragVolume=false;dragCrowd=false;camDragId=-1;fieldDrag=nullptr;return 0;
+    case WM_CAPTURECHANGED:if(draggingPreview){draggingPreview=false;pomoRelease();releaseViewer();}propRelease();sliding=false;dragZoom=false;dragVolume=false;dragCrowd=false;camDragId=-1;fieldDrag=nullptr;return 0;
     }
     return DefWindowProcW(w,m,k,l);
 }

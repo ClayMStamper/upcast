@@ -84,6 +84,7 @@ void loadPreferences(){
     viewersMax=read(L"ViewersMax",14,viewersMaxMin,viewersMaxMax);
     streamText=read(L"StreamText",100,60,200);
     {wchar_t user[64]{};GetPrivateProfileStringW(L"Layout",L"TikTokUser",L"",user,64,prefs.c_str());tiktokUser=user;}
+    propsLoad(prefs);
     requestsLoad(prefs);
     for(int i=0;i<sceneCount;i++){
         zoomTop[i]=read((L"ZoomTop"+std::to_wstring(i)).c_str(),100,zoomMin,zoomMax);
@@ -131,6 +132,7 @@ void savePreferences(){
     if(!gameExe.empty())WritePrivateProfileStringW(L"GameZoom2",gameExe.c_str(),std::to_wstring(zoomTop[GAME]).c_str(),prefs.c_str());
     put(L"PanelTab",panelTab);put(L"UIScale",uiScale);put(L"ConfirmClose",confirmClose);put(L"GameBlur",gameBlur);put(L"Viewers",viewersOn);put(L"ViewersSize",viewersSize);put(L"ViewersText",viewersText);put(L"ViewersMax",viewersMax);put(L"StreamText",streamText);
     WritePrivateProfileStringW(L"Layout",L"TikTokUser",tiktokUser.c_str(),prefs.c_str());
+    propsSave(prefs);
     requestsSave(prefs);
     put(L"Camera",camOn);put(L"CameraBlur",camBlur);put(L"CameraBottom",camBottom);put(L"CameraSpeed",camSmooth?60:30);put(L"CameraSteady",!camLowLight);
     put(L"CameraHeight",camHeight);put(L"CameraZoom",camZoom);put(L"CameraX",camX);put(L"CameraY",camY);put(L"CameraFlipH",camFlipH);put(L"CameraFlipV",camFlipV);

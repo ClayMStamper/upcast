@@ -57,54 +57,46 @@ bool panesTolerant(const Pixels& px,int limit){
     }
     return false;
 }
-// Where the page ends on this row: a scrollbar for the whole page makes it narrower (LeetCode's
-// falling snow brings one and takes it away). Reading from the right, it's where the background
-// starts again; with no background that close, the full width.
-int pageEnd(const Pixels& px,int y,const unsigned char* bg){
-    int least=px.w-std::max(40,px.w/40),x=px.w-1;
-    while(x>least&&px.dist(x,y,bg)>6)--x;
-    return x>least?x+1:px.w;
-}
 // Any theme: two side-by-side panels on a page background, found by the thin
 // background-colored gap between them rather than by a particular header color.
 bool panesByGap(const Pixels& px,int limit){
     int sw=px.w;
     if(limit<300)return false;
     auto isBg=[&](int x,int y,const unsigned char* c){return px.dist(x,y,c)<=6;};
-    int votes=0,L=0,E=0,R=0,G=0;unsigned char bg[3]{};
-    for(float f:{.55f,.7f,.85f}){
-        int y=int(limit*f);
-        unsigned char m[3];memcpy(m,px.at(std::max(1,sw/400),y),3);
-        // Background must be at both edges.
-        int end=pageEnd(px,y,m);
-        if(!isBg(end-1-std::max(1,sw/400),y,m))continue;
-        // Split the row into non-background segments; background runs under 3 px count as panel.
-        struct Seg{int l,r;};Seg seg[8];int n=0;int x=0;
-        while(x<end&&n<8){
-            while(x<end&&isBg(x,y,m))++x;
-            int l=x;
-            while(x<end){
-                if(isBg(x,y,m)){int k=x;while(k<end&&isBg(k,y,m))++k;if(k-x>=3||k==end)break;x=k;}
-                else ++x;
-            }
-            if(x-l>sw/100)seg[n++]={l,x};   // ignore slivers such as the window edge
-        }
-        if(n!=2)continue;
-        int l0=seg[0].l,r0=seg[0].r,l1=seg[1].l,r1=seg[1].r;
-        if(l0>sw*.06||r1<sw*.94||l1-r0>sw*.05||r0-l0<sw*.15||r1-l1<sw*.15)continue;
-        if(votes&&(abs(r0-E)>2||abs(l1-R)>2))return false;   // rows disagree
-        votes++;L=l0;E=r0;R=l1;G=r1;memcpy(bg,m,3);
+    // One row to read, made of each column's middle value over the lower half: text, snowflakes and
+    // the gap between code and tests come and go down a column, the page and the panels stay.
+    std::vector<unsigned char> line(sw*4);
+    const int rows=41;
+    for(int x=0;x<sw;x++)for(int c=0;c<3;c++){
+        unsigned char v[rows];for(int k=0;k<rows;k++)v[k]=px.at(x,limit/2+k*(limit*2/5)/rows)[c];
+        std::nth_element(v,v+rows/2,v+rows);line[x*4+c]=v[rows/2];
     }
-    if(votes<2)return false;
-    // Panel top: walk up inside each panel until the page background.
-    auto top=[&](int l,int r){
-        int best=limit;
-        for(int i=1;i<=5;i++){
-            int x=l+(r-l)*i/6,y=int(limit*.55f);
-            while(y>0&&!isBg(x,y-1,bg))--y;
-            best=std::min(best,y);
+    Pixels row{line.data(),sw*4,sw,1};
+    unsigned char bg[3];memcpy(bg,row.at(std::max(1,sw/400),0),3);
+    auto gap=[&](int x){return row.dist(x,0,bg)<=6;};
+    // Background must be at both edges; on the right, a page scrollbar may come first.
+    int side=0;for(int x=sw-sw/30;x<sw;x++)side+=gap(x);
+    if(side<3)return false;
+    // Split it into non-background segments; background runs under 3 px count as panel.
+    struct Seg{int l,r;};Seg seg[8];int n=0;
+    for(int x=0;x<sw&&n<8;){
+        while(x<sw&&gap(x))++x;
+        int l=x;
+        while(x<sw){
+            if(gap(x)){int k=x;while(k<sw&&gap(k))++k;if(k-x>=3||k==sw)break;x=k;}
+            else ++x;
         }
-        return best;
+        if(x-l>sw/100)seg[n++]={l,x};   // ignore slivers such as the window edge
+    }
+    if(n!=2)return false;
+    int L=seg[0].l,E=seg[0].r,R=seg[1].l,G=seg[1].r;
+    if(L>sw*.06||G<sw*.94||R-E>sw*.05||E-L<sw*.15||G-R<sw*.15)return false;
+    // Panel top: walk up inside each panel until a row is mostly page background.
+    auto top=[&](int l,int r){
+        auto page=[&](int y){int n=0;for(int i=1;i<=40;i++)n+=isBg(l+(r-l)*i/41,y,bg);return n>=28;};
+        int y=int(limit*.55f);
+        for(;y>2;--y)if(page(y-1)&&page(y-2)&&page(y-3))break;   // a real gap, not a 1 px line under a toolbar
+        return y;
     };
     int left=top(L,E),right=top(R,G),y=std::max(left,right);
     // The right column can be split (code over test results), and walking up it then stops at
@@ -117,6 +109,41 @@ bool panesByGap(const Pixels& px,int limit){
     if(y<8||y>limit*.5f)return false;
     b={L+1,E-2,R+1,G-2,y};
     return true;
+}
+// Whether the panels in b are still exactly there: page color just outside each side and above the
+// top, panel just inside. Most of each edge has to agree, not all of it, so LeetCode's falling snow
+// can't nudge the layout, while dragging the divider still moves it at once.
+bool panesStill(const Pixels& px,int limit){
+    int sw=px.w,from=b.y+12,rows=0;
+    if(b.left<4||b.y<8||b.edge>sw-4||b.end-b.left<sw*.14||b.edge-b.right<sw*.14||b.right-b.end<5||from>limit-150)return false;
+    std::vector<int> side[3];
+    for(int y=from;y<limit-4;y+=7){rows++;for(int c=0;c<3;c++)side[c].push_back(px.at(b.left-3,y)[c]);}
+    unsigned char page[3];
+    for(int c=0;c<3;c++){std::nth_element(side[c].begin(),side[c].begin()+rows/2,side[c].end());page[c]=(unsigned char)side[c][rows/2];}
+    auto isPage=[&](int x,int y){return px.dist(x,y,page)<=12;};
+    auto edge=[&](int x,int out){   // out: the way to the page, -1 left or 1 right
+        int n=0;
+        for(int y=from;y<limit-4;y+=7)n+=!isPage(x-out,y)&&(isPage(x+out*2,y)||isPage(x+out*3,y));
+        return n>=rows*.7f;
+    };
+    if(!edge(b.left,-1)||!edge(b.end,1)||!edge(b.right,-1)||!edge(b.edge,1))return false;
+    int above=0,inside=0,all=0;
+    for(int x=b.left+8;x<b.edge-8;x+=5){if(x>b.end-8&&x<b.right+8)continue;all++;above+=isPage(x,b.y-3);inside+=!isPage(x,b.y+2);}
+    return above>=all*.7f&&inside>=all*.7f;
+}
+// LeetCode, in any theme. keep: b holds this window's last layout.
+bool leetcodePanes(const Pixels& px,int limit,bool keep){
+    if(keep&&panesStill(px,limit))return true;
+    // Snow can also fool a detector: one whose answer lines up with real edges goes first.
+    int head=std::min(limit,800);
+    Bounds first{};bool any=false;
+    for(int i=0;i<3;i++){
+        if(!(i==0?panesTolerant(px,head):i==1?panesClassic(px,head):panesByGap(px,limit)))continue;
+        if(panesStill(px,limit))return true;
+        if(!any){first=b;any=true;}
+    }
+    if(any)b=first;
+    return any;
 }
 // ---- Algro --------------------------------------------------------------------------
 // The problem page is a dock: framed panels on one flat page color, with the same narrow gap
@@ -422,7 +449,7 @@ bool detectLayout(ID3D11Texture2D *frame){
         else if(scene==READ)ok=readerPage(px,limit);
         else if(scene==STRUCTY)ok=structyPanes(px,limit);
         else if(scene==ALGRO)ok=algroDock(px,limit);
-        else if(sw>=750&&sh>=540)ok=panesClassic(px,std::min(limit,800))||panesTolerant(px,std::min(limit,800))||panesByGap(px,limit);
+        else if(sw>=750&&sh>=540)ok=leetcodePanes(px,limit,same);
         ctx->Unmap(web.sample.get(),0);
     }
     if(ok){lastLayout={true,sw,sh,scene,now,0,webTitle};sitePanes=true;return true;}
